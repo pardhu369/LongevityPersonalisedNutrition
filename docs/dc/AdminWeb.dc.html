@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nutrisign admin web console</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EE}
+a{color:#1F5C46}a:hover{color:#123B2D}
+button{font:inherit;color:inherit;cursor:pointer}
+.v{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.bar{transform-origin:left;animation:grow .9s cubic-bezier(.3,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}
+.col{transform-origin:bottom;animation:up .9s cubic-bezier(.3,.7,.2,1) both}@keyframes up{from{transform:scaleY(0)}}
+.nav{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:12px;background:none;font-size:14px;font-weight:600;color:#3C4A44;text-align:left}
+.nav:hover{background:#F1EFE8}.nav.on{background:#13201B;color:#fff}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{text-align:left;padding:12px 14px;border-bottom:1px solid #ECEAE3;font-size:14px;vertical-align:middle}
+.t thead th{font-size:12px;font-weight:700;color:#56635D;background:#FAFAF7}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t tbody tr:hover td,.t tbody tr:hover th{background:#FAFAF7}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.b{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:12px;border:1px solid #D9D7CE;background:#fff;font-size:14px;font-weight:700;text-decoration:none;color:#13201B}
+.b.p{background:#13201B;border-color:#13201B;color:#fff}.b.g{background:#1F5C46;border-color:#1F5C46;color:#fff}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#3C4A44}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:14px;font-weight:500;color:#13201B;border:1.5px solid #D9D7CE;border-radius:12px;padding:10px 12px;background:#fff}
+.box{background:#fff;border:1px solid #E5E3DB;border-radius:18px}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #13201B; background: #F4F3EE; display: flex; flex-wrap: wrap; min-height: 960px">
+
+<sc-if value="{{ showSide }}" hint-placeholder-val="{{ true }}">
+<aside style="flex: 1 1 232px; max-width: 260px; background: #fff; border-right: 1px solid #E5E3DB; padding: 22px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 18px">
+<svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1F5C46"></rect><path d="M10 22c0-7 5-11 14-11-1 8-5 12-12 12" fill="none" stroke="#C8E66B" stroke-width="2.4" stroke-linecap="round"></path><path d="M10 25c2-4 5-7 9-9" fill="none" stroke="#C8E66B" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<div><div style="font-weight: 800; font-size: 16px">Nutrisign</div><div style="font-size: 11px; font-weight: 700; color: #56635D; letter-spacing: .06em; text-transform: uppercase">Admin console</div></div>
+</div>
+<sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 11px; font-weight: 800; color: #56635D; letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px 4px">Insights</div>
+<button class="{{ nc.overview }}" onClick="{{ go.overview }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"></path></svg>Overview</button>
+<button class="{{ nc.analytics }}" onClick="{{ go.analytics }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>App analytics</button>
+<div style="font-size: 11px; font-weight: 800; color: #56635D; letter-spacing: .08em; text-transform: uppercase; padding: 14px 12px 4px">Commerce</div>
+<button class="{{ nc.orders }}" onClick="{{ go.orders }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 19.5h.01M17 19.5h.01"></path></svg>Orders<span style="margin-left: auto; font-size: 11px; font-weight: 800; background: #C8E66B; color: #13201B; border-radius: 99px; padding: 2px 8px">18</span></button>
+<button class="{{ nc.commerce }}" onClick="{{ go.commerce }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales funnel</button>
+<button class="{{ nc.customers }}" onClick="{{ go.customers }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>Customer activity</button>
+<div style="font-size: 11px; font-weight: 800; color: #56635D; letter-spacing: .08em; text-transform: uppercase; padding: 14px 12px 4px">Catalogue</div>
+<button class="{{ nc.products }}" onClick="{{ go.products }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"></path></svg>Products</button>
+<button class="{{ nc.editor }}" onClick="{{ go.editor }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add product</button>
+<button class="{{ nc.review }}" onClick="{{ go.review }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"></path></svg>Review queue<span style="margin-left: auto; font-size: 11px; font-weight: 800; background: #C8E66B; color: #13201B; border-radius: 99px; padding: 2px 8px">12</span></button>
+<button class="{{ nc.brands }}" onClick="{{ go.brands }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"></path></svg>Brands</button>
+<div style="font-size: 11px; font-weight: 800; color: #56635D; letter-spacing: .08em; text-transform: uppercase; padding: 14px 12px 4px">Governance</div>
+<button class="{{ nc.rules }}" onClick="{{ go.rules }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>Safety rules</button>
+<button class="{{ nc.leads }}" onClick="{{ go.leads }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg>Leads</button>
+<button class="{{ nc.incidents }}" onClick="{{ go.incidents }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"></path></svg>Incidents<span style="margin-left: auto; font-size: 11px; font-weight: 800; background: #FFE2B8; color: #5A3606; border-radius: 99px; padding: 2px 8px">2</span></button>
+<button class="{{ nc.audit }}" onClick="{{ go.audit }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11v16H8zM5 7v13h11M11 8h5M11 12h5"></path></svg>Audit log</button>
+<div style="font-size: 11px; font-weight: 800; color: #56635D; letter-spacing: .08em; text-transform: uppercase; padding: 14px 12px 4px">Settings</div>
+<button class="{{ nc.users }}" onClick="{{ go.users }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c1-4 4-6 7-6s6 2 7 6M17 11a3 3 0 100-6M22 21c-.5-3-2-5-4-5.5"></path></svg>Users and roles</button>
+</sc-if>
+<sc-if value="{{ isBrand }}" hint-placeholder-val="{{ false }}">
+<div style="margin: 0 4px 10px; padding: 10px 12px; border-radius: 12px; background: #EEF5DA; font-size: 12px; line-height: 1.4; color: #2D420C"><strong>Brand portal</strong><br>Greenfold · sees only its own data</div>
+<button class="{{ nc.brandHome }}" onClick="{{ go.brandHome }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"></path></svg>Dashboard</button>
+<button class="{{ nc.editor }}" onClick="{{ go.editor }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Submit a product</button>
+<button class="{{ nc.brandLeads }}" onClick="{{ go.brandLeads }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg>Leads shared with us</button>
+</sc-if>
+<div style="flex: 1"></div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: #F4F3EE"><div style="width: 34px; height: 34px; border-radius: 50%; background: #1F5C46; color: #C8E66B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex: none">{{ who.initials }}</div><div style="font-size: 12px; line-height: 1.35; flex: 1"><strong style="font-size: 13px">{{ who.name }}</strong><br><span style="color: #56635D">{{ who.role }}</span></div><button aria-label="Sign out" onClick="{{ go.signin }}" style="border: 0; background: none; padding: 6px; color: #56635D"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></button></div>
+</aside>
+</sc-if>
+
+<main style="flex: 999 1 640px; min-width: 0; padding: 26px 32px 48px; box-sizing: border-box">
+
+<!-- OVERVIEW -->
+<sc-if value="{{ v.overview }}" hint-placeholder-val="{{ true }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><div style="font-size: 13px; color: #56635D; font-weight: 600">India · 1 Nov to 30 Nov 2026</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Overview</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for><a class="b" href="#" onClick="{{ demo.csv }}">Export CSV</a></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">New users</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ k.users }}</div><div style="font-size: 12px; font-weight: 700; color: #1F5C46; margin-top: 4px">▲ 18% vs prior period</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Assessment completion</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ k.completion }}</div><div style="font-size: 12px; font-weight: 700; color: #1F5C46; margin-top: 4px">▲ 4 pts</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Eligible recommendation rate</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ k.eligible }}</div><div style="font-size: 12px; font-weight: 600; color: #56635D; margin-top: 4px">Passed safety + market gates</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Seller click‑through</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ k.ctr }}</div><div style="font-size: 12px; font-weight: 700; color: #9A5B0B; margin-top: 4px">▼ 0.6 pts</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Orders paid</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ cf.orders }}</div><div style="font-size: 12px; font-weight: 600; color: #56635D; margin-top: 4px">{{ cf.revenue }} revenue</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Consented leads</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ k.leads }}</div><div style="font-size: 12px; font-weight: 600; color: #56635D; margin-top: 4px">71% accepted by brands</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div class="box" style="flex: 2 1 520px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-size: 16px">Consumer funnel</strong><span style="font-size: 12px; color: #56635D">Share of app installs reaching each step</span></div>
+<sc-for list="{{ funnel }}" as="f" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 190px 1fr 70px; gap: 12px; align-items: center" title="{{ f.label }}: {{ f.n }} users">
+<span style="font-size: 13px; font-weight: 600">{{ f.label }}</span>
+<div style="height: 22px; border-radius: 6px; background: #F1EFE8"><div class="bar" style="height: 100%; width: {{ f.pct }}; border-radius: 4px; background: #1F5C46"></div></div>
+<span style="font-size: 13px; font-weight: 700; text-align: right">{{ f.pct }}</span>
+</div>
+</sc-for>
+</div>
+<div class="box" style="flex: 1 1 300px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<strong style="font-size: 16px">Needs attention</strong>
+<button onClick="{{ go.review }}" style="text-align: left; border: 1px solid #E5E3DB; background: #FAFAF7; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px"><strong>12</strong> items in review<br><span style="font-size: 12px; color: #56635D">3 past SLA (48 h)</span></span><span aria-hidden="true">›</span></button>
+<div style="border: 1px solid #E5E3DB; background: #FAFAF7; border-radius: 14px; padding: 12px 14px; font-size: 14px"><strong>9</strong> documents expire within 30 days<br><span style="font-size: 12px; color: #56635D">COA and FSSAI licences</span></div>
+<div style="border: 1px solid #F1DDB8; background: #FFF6E8; border-radius: 14px; padding: 12px 14px; font-size: 14px; color: #5A3606"><strong>2</strong> open safety incidents<br><span style="font-size: 12px">1 adverse event, triage due today</span></div>
+<button onClick="{{ go.rules }}" style="text-align: left; border: 1px solid #E5E3DB; background: #FAFAF7; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px"><strong>1</strong> rule waiting for your approval<br><span style="font-size: 12px; color: #56635D">Blood thinner · vitamin K v2.4</span></span><span aria-hidden="true">›</span></button>
+</div>
+</div>
+<div class="box" style="overflow-x: auto">
+<div style="padding: 18px 20px 6px; display: flex; justify-content: space-between"><strong style="font-size: 16px">Brand performance</strong><span style="font-size: 12px; color: #56635D">Ranking is never affected by payment</span></div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 24%">Brand</th><th scope="col" style="width: 13%">Impressions</th><th scope="col" style="width: 13%">Eligible views</th><th scope="col" style="width: 12%">Seller clicks</th><th scope="col" style="width: 12%">Leads</th><th scope="col" style="width: 12%">Accepted</th><th scope="col" style="width: 14%">Plan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Greenfold</th><td>48,210</td><td>21,904</td><td>1,612</td><td>184</td><td>142</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">CPL</span></td></tr>
+<tr><th scope="row">Northpeak</th><td>39,877</td><td>18,330</td><td>1,405</td><td>96</td><td>70</td><td><span class="pill" style="background: #E3EEF8; color: #1E4C78">Commission</span></td></tr>
+<tr><th scope="row">Sattvik Labs</th><td>22,145</td><td>12,018</td><td>842</td><td>61</td><td>39</td><td><span class="pill" style="background: #F1EFE8; color: #3C4A44">Listing fee</span></td></tr>
+<tr><th scope="row">Kaya Nutrition</th><td>15,630</td><td>6,204</td><td>311</td><td>22</td><td>14</td><td><span class="pill" style="background: #F1EFE8; color: #3C4A44">Subscription</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<!-- APP ANALYTICS -->
+<sc-if value="{{ v.analytics }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><div style="font-size: 13px; color: #56635D; font-weight: 600">Consumer app + public web · consented analytics only</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">App analytics</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ platforms }}" as="r" hint-placeholder-count="3"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Sessions</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ a.sessions }}</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Median session</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ a.median }}</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Searches</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ a.searches }}</div><div style="font-size: 12px; font-weight: 700; color: #9A5B0B; margin-top: 4px">{{ a.zero }} with no results</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Organic search entries</div><div style="font-size: 30px; font-weight: 800; margin-top: 6px">{{ a.organic }}</div><div style="font-size: 12px; font-weight: 600; color: #56635D; margin-top: 4px">From Google to product pages</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div class="box" style="flex: 1 1 360px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<strong style="font-size: 16px">Where users entered</strong>
+<sc-for list="{{ entries }}" as="f" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 150px 1fr 52px; gap: 12px; align-items: center" title="{{ f.label }}: {{ f.pct }}">
+<span style="font-size: 13px; font-weight: 600">{{ f.label }}</span>
+<div style="height: 18px; border-radius: 6px; background: #F1EFE8"><div class="bar" style="height: 100%; width: {{ f.w }}; border-radius: 4px; background: #1F5C46"></div></div>
+<span style="font-size: 13px; font-weight: 700; text-align: right">{{ f.pct }}</span>
+</div>
+</sc-for>
+</div>
+<div class="box" style="flex: 1 1 360px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between"><strong style="font-size: 16px">Where users left</strong><span style="font-size: 12px; color: #56635D">Last screen before exit</span></div>
+<sc-for list="{{ exits }}" as="f" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 150px 1fr 52px; gap: 12px; align-items: center" title="{{ f.label }}: {{ f.pct }} of exits">
+<span style="font-size: 13px; font-weight: 600">{{ f.label }}</span>
+<div style="height: 18px; border-radius: 6px; background: #F1EFE8"><div class="bar" style="height: 100%; width: {{ f.w }}; border-radius: 4px; background: #9A5B0B"></div></div>
+<span style="font-size: 13px; font-weight: 700; text-align: right">{{ f.pct }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="box" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between"><strong style="font-size: 16px">Daily active users</strong><span style="font-size: 12px; color: #56635D">Last 30 days</span></div>
+<div style="display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 4px; height: 150px; align-items: end">
+<sc-for list="{{ dau }}" as="d" hint-placeholder-count="30"><div class="col" title="Day {{ d.day }}: {{ d.n }} users" style="height: {{ d.h }}; background: #1F5C46; border-radius: 4px 4px 0 0"></div></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #56635D; font-weight: 600"><span>1 Nov</span><span>15 Nov</span><span>30 Nov</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div class="box" style="flex: 1 1 420px; overflow-x: auto">
+<div style="padding: 18px 20px 6px"><strong style="font-size: 16px">Top searches</strong></div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 46%">Search term</th><th scope="col" style="width: 18%">Searches</th><th scope="col" style="width: 18%">Click rate</th><th scope="col" style="width: 18%">Results</th></tr></thead>
+<tbody>
+<tr><th scope="row">whey protein</th><td>4,812</td><td>38%</td><td>14</td></tr>
+<tr><th scope="row">vitamin d3</th><td>3,904</td><td>31%</td><td>9</td></tr>
+<tr><th scope="row">fibre for constipation</th><td>2,215</td><td>27%</td><td>6</td></tr>
+<tr><th scope="row">collagen</th><td>1,870</td><td>0%</td><td><span class="pill" style="background: #FFF1DC; color: #7A4A0B">None</span></td></tr>
+<tr><th scope="row">ashwagandha</th><td>1,402</td><td>0%</td><td><span class="pill" style="background: #FFF1DC; color: #7A4A0B">None</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="box" style="flex: 1 1 420px; overflow-x: auto">
+<div style="padding: 18px 20px 6px"><strong style="font-size: 16px">Top SEO product pages</strong></div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 52%">Page</th><th scope="col" style="width: 16%">Visits</th><th scope="col" style="width: 16%">Avg. rank</th><th scope="col" style="width: 16%">App opens</th></tr></thead>
+<tbody>
+<tr><th scope="row">/p/greenfold-plant-protein-blend</th><td>6,120</td><td>4.2</td><td>18%</td></tr>
+<tr><th scope="row">/guides/protein-after-50</th><td>5,488</td><td>3.1</td><td>22%</td></tr>
+<tr><th scope="row">/p/northpeak-whey-isolate-classic</th><td>4,035</td><td>6.8</td><td>15%</td></tr>
+<tr><th scope="row">/compare/whey-vs-plant-protein</th><td>3,210</td><td>5.5</td><td>19%</td></tr>
+<tr><th scope="row">/ingredients/vitamin-d3</th><td>2,904</td><td>7.4</td><td>11%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- PRODUCTS -->
+<sc-if value="{{ v.products }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><div style="font-size: 13px; color: #56635D; font-weight: 600">214 products · 38 brands</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Products</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="b" onClick="{{ importCsv }}">Import CSV / XLSX</button><button class="b p" onClick="{{ go.editor }}">+ Add product</button></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<div style="flex: 1 1 260px; display: flex; gap: 8px; align-items: center; height: 42px; padding: 0 14px; border-radius: 12px; background: #fff; border: 1.5px solid #D9D7CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56635D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="font-size: 14px; color: #56635D">Search by name, brand, SKU or GTIN</span></div>
+<sc-for list="{{ statusChips }}" as="r" hint-placeholder-count="5"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for>
+</div>
+<div class="box" style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 30%">Product</th><th scope="col" style="width: 13%">Category</th><th scope="col" style="width: 16%">Status</th><th scope="col" style="width: 13%">Markets</th><th scope="col" style="width: 14%">Verification</th><th scope="col" style="width: 14%">Next review</th></tr></thead>
+<tbody>
+<tr><th scope="row"><button onClick="{{ go.editor }}" style="border: 0; background: none; padding: 0; text-align: left; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 10px; background: #E4EDDC; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box"><span style="width: 18px; height: 24px; border-radius: 4px; background: #1F5C46"></span></span><span><strong style="font-size: 14px">Plant Protein Blend, Unflavoured</strong><br><span style="font-size: 12px; color: #56635D; font-weight: 500">Greenfold · SKU GF‑PPB‑1KG</span></span></button></th><td>Protein</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Approved · India</span></td><td>IN</td><td>Documents reviewed</td><td>12 Mar 2027</td></tr>
+<tr><th scope="row"><button onClick="{{ go.editor }}" style="border: 0; background: none; padding: 0; text-align: left; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEF8; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box"><span style="width: 18px; height: 24px; border-radius: 4px; background: #1E4C78"></span></span><span><strong style="font-size: 14px">Whey Isolate Classic</strong><br><span style="font-size: 12px; color: #56635D; font-weight: 500">Northpeak · SKU NP‑WIC‑2LB</span></span></button></th><td>Protein</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Approved · India</span></td><td>IN, AE</td><td>Quality evidence reviewed</td><td>02 Feb 2027</td></tr>
+<tr><th scope="row"><button onClick="{{ go.review }}" style="border: 0; background: none; padding: 0; text-align: left; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 10px; background: #F4EAD8; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box"><span style="width: 18px; height: 24px; border-radius: 4px; background: #A0612A"></span></span><span><strong style="font-size: 14px">Magnesium Bisglycinate 200</strong><br><span style="font-size: 12px; color: #56635D; font-weight: 500">Sattvik Labs · SKU SL‑MG‑60</span></span></button></th><td>Mineral</td><td><span class="pill" style="background: #E3EEF8; color: #1E4C78">In review</span></td><td>IN (requested)</td><td>Submitted</td><td>SLA 6 h left</td></tr>
+<tr><th scope="row"><button onClick="{{ go.review }}" style="border: 0; background: none; padding: 0; text-align: left; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 10px; background: #EDE7F8; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box"><span style="width: 18px; height: 24px; border-radius: 4px; background: #4B2F86"></span></span><span><strong style="font-size: 14px">Curcumin Phytosome 500</strong><br><span style="font-size: 12px; color: #56635D; font-weight: 500">Kaya Nutrition · SKU KY‑CUR‑30</span></span></button></th><td>Botanical</td><td><span class="pill" style="background: #FFF1DC; color: #7A4A0B">Changes requested</span></td><td>IN (requested)</td><td>Identity verified</td><td>Brand to reply</td></tr>
+<tr><th scope="row"><button onClick="{{ go.editor }}" style="border: 0; background: none; padding: 0; text-align: left; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 10px; background: #F1EFE8; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box"><span style="width: 18px; height: 24px; border-radius: 4px; background: #56635D"></span></span><span><strong style="font-size: 14px">Omega‑3 Fish Oil 1000</strong><br><span style="font-size: 12px; color: #56635D; font-weight: 500">Northpeak · SKU NP‑O3‑90</span></span></button></th><td>Fatty acid</td><td><span class="pill" style="background: #F6E0DA; color: #8A2E12">Suspended</span></td><td>None</td><td>COA expired</td><td>Incident #41</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<!-- PRODUCT EDITOR -->
+<sc-if value="{{ v.editor }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><div style="font-size: 13px; color: #56635D; font-weight: 600"><button onClick="{{ go.products }}" style="border: 0; background: none; padding: 0; color: #1F5C46; font-weight: 700">Products</button> › Greenfold</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Plant Protein Blend, Unflavoured</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="b" onClick="{{ saveDraft }}">Save draft</button><button class="b p" onClick="{{ submitReview }}">Submit for review</button></div>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ edTabs }}" as="r" hint-placeholder-count="5"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<sc-if value="{{ et.details }}" hint-placeholder-val="{{ true }}">
+<div class="box v" style="padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<strong style="font-size: 16px">Identity</strong>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label class="fld">Product name<input value="Plant Protein Blend, Unflavoured"></input></label>
+<label class="fld">Brand<select><option>Greenfold</option></select></label>
+<label class="fld">Category<select><option>Protein</option></select></label>
+<label class="fld">Dosage form<select><option>Powder</option></select></label>
+<label class="fld">SKU<input value="GF-PPB-1KG"></input></label>
+<label class="fld">GTIN / barcode (optional)<input value="8901234567891"></input></label>
+</div>
+<label class="fld">Consumer description<textarea rows="5" style="resize: vertical; line-height: 1.55">A blend of pea and brown rice protein giving 24 g protein per 32 g scoop. Unflavoured, no added sugar, suitable for vegetarian and vegan diets. Mix with water, milk or a smoothie.</textarea></label>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #56635D"><span>Plain language. No disease or cure claims; claims are added on the Claims tab with evidence.</span><span>212 / 600</span></div>
+<label class="fld">SEO page title and URL<input value="Greenfold Plant Protein Blend: 24 g vegan protein | Nutrisign"></input></label>
+<div style="font-size: 12px; color: #1F5C46; font-weight: 600">nutrisign.in/p/greenfold-plant-protein-blend</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ et.composition }}" hint-placeholder-val="{{ false }}">
+<div class="box v" style="overflow-x: auto">
+<div style="padding: 18px 20px 6px; display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 16px">Composition per serving (32 g)</strong><button class="b">+ Ingredient</button></div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 32%">Ingredient</th><th scope="col" style="width: 22%">Form</th><th scope="col" style="width: 14%">Amount</th><th scope="col" style="width: 10%">Unit</th><th scope="col" style="width: 22%">Label text</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pea protein isolate</th><td>Isolate, 85%</td><td>18</td><td>g</td><td>Pea protein isolate</td></tr>
+<tr><th scope="row">Brown rice protein</th><td>Concentrate</td><td>9.5</td><td>g</td><td>Brown rice protein</td></tr>
+<tr><th scope="row">Protein (total)</th><td>Declared nutrient</td><td>24</td><td>g</td><td>Protein</td></tr>
+<tr><th scope="row">Sodium</th><td>Declared nutrient</td><td>180</td><td>mg</td><td>Sodium</td></tr>
+</tbody>
+</table>
+<div style="padding: 12px 20px 18px; font-size: 12px; color: #56635D">Amounts are stored in normalised units; the original label wording is kept beside each row.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ et.media }}" hint-placeholder-val="{{ false }}">
+<div class="box v" style="padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<strong style="font-size: 16px">Images and documents</strong>
+<button onClick="{{ uploadFile }}" style="border: 2px dashed #BFC9C3; border-radius: 16px; background: #FAFAF7; padding: 26px; display: flex; flex-direction: column; align-items: center; gap: 8px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F5C46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg><strong style="font-size: 15px">Drop files or click to upload</strong><span style="font-size: 12px; color: #56635D">Front and back label, ingredient panel, product photos, COA, GMP, FSSAI licence, stability, allergen statements · PDF, JPG, PNG up to 20 MB</span></button>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+<div style="border: 1px solid #E5E3DB; border-radius: 14px; overflow: hidden"><div style="height: 100px; background: #E4EDDC; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><div style="width: 42px; height: 58px; border-radius: 8px; background: #1F5C46"></div></div><div style="padding: 8px 10px; font-size: 12px"><strong>Front label</strong><br><span style="color: #56635D">v3 · primary image</span></div></div>
+<div style="border: 1px solid #E5E3DB; border-radius: 14px; overflow: hidden"><div style="height: 100px; background: #F1EFE8; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #56635D; font-weight: 700">Back label</div><div style="padding: 8px 10px; font-size: 12px"><strong>Back label</strong><br><span style="color: #56635D">v3</span></div></div>
+<div style="border: 1px solid #E5E3DB; border-radius: 14px; overflow: hidden"><div style="height: 100px; background: #F1EFE8; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #56635D; font-weight: 700">Ingredient panel</div><div style="padding: 8px 10px; font-size: 12px"><strong>Ingredient panel</strong><br><span style="color: #56635D">v3</span></div></div>
+</div>
+<table class="t" style="border: 1px solid #E5E3DB; border-radius: 14px">
+<thead><tr><th scope="col" style="width: 34%">Document</th><th scope="col" style="width: 22%">Type</th><th scope="col" style="width: 22%">Valid until</th><th scope="col" style="width: 22%">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row">COA batch 24‑117.pdf</th><td>Certificate of analysis</td><td>31 Mar 2027</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Reviewed</span></td></tr>
+<tr><th scope="row">FSSAI licence.pdf</th><td>Licence</td><td>14 Aug 2028</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Reviewed</span></td></tr>
+<tr><th scope="row">GMP certificate.pdf</th><td>Quality certificate</td><td>05 Jan 2027</td><td><span class="pill" style="background: #FFF1DC; color: #7A4A0B">Expires in 21 days</span></td></tr>
+<tr><th scope="row">Stability study</th><td>Stability</td><td>—</td><td><span class="pill" style="background: {{ up.bg }}; color: {{ up.fg }}">{{ up.label }}</span></td></tr>
+</tbody>
+</table>
+</div>
+</sc-if>
+
+<sc-if value="{{ et.markets }}" hint-placeholder-val="{{ false }}">
+<div class="box v" style="padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<strong style="font-size: 16px">Market and sellers</strong>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label class="fld">Market<select><option>India (IN)</option></select></label>
+<label class="fld">Licence / registration ref<input value="FSSAI 10019022008765"></input></label>
+<label class="fld">Authorised seller<input value="Greenfold Official Store"></input></label>
+<label class="fld">Purchase URL<input value="https://greenfold.example/plant-protein"></input></label>
+<label class="fld">Price (INR)<input value="1,899 per 1 kg"></input></label>
+<label class="fld">Effective from<input value="01 Dec 2026"></input></label>
+</div>
+<div style="font-size: 12px; color: #56635D">The purchase button is shown to consumers only after market approval, and only while the seller link is valid.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ et.claims }}" hint-placeholder-val="{{ false }}">
+<div class="box v" style="overflow-x: auto">
+<div style="padding: 18px 20px 6px; display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 16px">Claims and evidence</strong><button class="b">+ Claim</button></div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 40%">Exact claim</th><th scope="col" style="width: 16%">Level</th><th scope="col" style="width: 14%">Grade</th><th scope="col" style="width: 30%">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row">Protein contributes to the maintenance of muscle mass</th><td>Ingredient</td><td>B</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Approved wording</span></td></tr>
+<tr><th scope="row">Clinically proven to reverse ageing</th><td>Product</td><td>E</td><td><span class="pill" style="background: #F6E0DA; color: #8A2E12">Rejected · not permitted</span></td></tr>
+</tbody>
+</table>
+</div>
+</sc-if>
+</div>
+
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="box" style="padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<strong style="font-size: 15px">Status</strong>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="5"><div style="display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{ p.bg }}; color: {{ p.fg }}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">{{ p.mark }}</span><span style="color: {{ p.tc }}">{{ p.label }}</span></div></sc-for>
+</div>
+</div>
+<div class="box" style="padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-size: 15px">Ready to submit?</strong>
+<div style="font-size: 13px; line-height: 1.8"><span style="color: #1F5C46; font-weight: 700">✓</span> Identity and description<br><span style="color: #1F5C46; font-weight: 700">✓</span> Composition with units<br><span style="color: #1F5C46; font-weight: 700">✓</span> Label images<br><span style="color: #9A5B0B; font-weight: 700">!</span> GMP expires in 21 days<br><span style="color: #1F5C46; font-weight: 700">✓</span> Seller and market</div>
+</div>
+<div class="box" style="padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 15px">History</strong>
+<div style="font-size: 12px; line-height: 1.6; color: #3C4A44">14 Dec · Meera K. requested changes: "Add stability data"<br>12 Dec · Brand submitted v2<br>10 Dec · Draft created by brand user</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- REVIEW QUEUE -->
+<sc-if value="{{ v.review }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div><div style="font-size: 13px; color: #56635D; font-weight: 600">12 open · 3 past SLA</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Review queue</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div class="box" style="flex: 1 1 300px; padding: 8px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ queue }}" as="q" hint-placeholder-count="4">
+<button onClick="{{ q.pick }}" style="text-align: left; border: 0; border-radius: 12px; padding: 12px; background: {{ q.bg }}; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-size: 14px">{{ q.name }}</strong><span style="font-size: 11px; font-weight: 800; color: {{ q.slaColor }}">{{ q.sla }}</span></span>
+<span style="font-size: 12px; color: #56635D">{{ q.meta }}</span>
+</button>
+</sc-for>
+</div>
+<div class="box" style="flex: 2 1 520px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px"><div><div style="font-size: 12px; color: #56635D; font-weight: 700">Sattvik Labs · Mineral · resubmitted 14 Dec</div><h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 800">Magnesium Bisglycinate 200</h2></div><span class="pill" style="background: {{ decision.bg }}; color: {{ decision.fg }}; align-self: flex-start">{{ decision.label }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Per serving</div><strong>200 mg elemental Mg</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Upper limit check</div><strong style="color: #1F5C46">Within limit</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Market requested</div><strong>India</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Safety flags</div><strong>Kidney condition: caution</strong></div>
+</div>
+<table class="t" style="border: 1px solid #E5E3DB; border-radius: 14px">
+<thead><tr><th scope="col" style="width: 40%">Document</th><th scope="col" style="width: 30%">Valid until</th><th scope="col" style="width: 30%">Check</th></tr></thead>
+<tbody>
+<tr><th scope="row">COA batch MG‑0921</th><td>30 Jun 2027</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Matches label</span></td></tr>
+<tr><th scope="row">FSSAI licence</th><td>11 Feb 2029</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Verified</span></td></tr>
+<tr><th scope="row">Stability study (new)</th><td>—</td><td><span class="pill" style="background: #E3EEF8; color: #1E4C78">Added on resubmit</span></td></tr>
+</tbody>
+</table>
+<label class="fld">Decision reason (logged)<textarea rows="3" style="resize: vertical">Stability data now provided. Label, COA and licence consistent. Approve for India only; UAE not requested.</textarea></label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="b g" onClick="{{ approve }}">Approve for India</button>
+<button class="b" onClick="{{ changes }}">Request changes</button>
+<button class="b" onClick="{{ reject }}" style="color: #8A2E12">Reject</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- RULES -->
+<sc-if value="{{ v.rules }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div><div style="font-size: 13px; color: #56635D; font-weight: 600">Version‑controlled · two‑person approval</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Safety rules</h1></div>
+<div class="box" style="padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px"><div><div style="font-size: 12px; color: #56635D; font-weight: 700">MED‑ANTICOAG‑03 · author Dr S. Iyer · 13 Dec</div><h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 800">Blood thinners: vitamin K, fish oil, high‑dose vitamin E, turmeric</h2></div><span class="pill" style="background: {{ rule.bg }}; color: {{ rule.fg }}; align-self: flex-start">{{ rule.label }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="border-radius: 14px; background: #F6E0DA; padding: 14px; font-size: 13px; line-height: 1.6; color: #6A220C"><strong>v2.3 (live)</strong><br>Hard exclude: vitamin K over 50 µg<br>Caution: fish oil over 1 g EPA+DHA</div>
+<div style="border-radius: 14px; background: #E6EFE9; padding: 14px; font-size: 13px; line-height: 1.6; color: #1E3D31"><strong>v2.4 (proposed)</strong><br>Hard exclude: vitamin K over 25 µg<br>Caution: fish oil over 1 g, vitamin E over 400 IU, curcumin over 500 mg<br>Refer: show professional review</div>
+</div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #FAFAF7; font-size: 13px"><span style="color: #1F5C46; font-weight: 800">✓ 48 / 48 test cases pass</span><span style="color: #56635D">· 1,204 past recommendations stay linked to v2.3</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="b g" onClick="{{ approveRule }}">Approve as second reviewer</button><button class="b" onClick="{{ demo.comment }}">Comment</button><button class="b" onClick="{{ demo.rollback }}">Roll back to v2.2</button></div>
+</div>
+</div>
+</sc-if>
+
+<!-- LEADS -->
+<sc-if value="{{ v.leads }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div style="font-size: 13px; color: #56635D; font-weight: 600">Only leads a consumer explicitly shared · no health data</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Leads</h1></div><a class="b" href="#" onClick="{{ demo.export }}">Export (logged)</a></div>
+<div class="box" style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 14%">Lead</th><th scope="col" style="width: 22%">Product</th><th scope="col" style="width: 14%">Brand</th><th scope="col" style="width: 20%">Consent</th><th scope="col" style="width: 14%">Status</th><th scope="col" style="width: 16%">Attribution</th></tr></thead>
+<tbody>
+<tr><th scope="row">L‑20931</th><td>Plant Protein Blend</td><td>Greenfold</td><td>15 Dec 09:42 · v1.0 · 30 days</td><td><span class="pill" style="background: #E3EEF8; color: #1E4C78">Sent</span></td><td>App · product page</td></tr>
+<tr><th scope="row">L‑20918</th><td>Whey Isolate Classic</td><td>Northpeak</td><td>14 Dec 18:05 · v1.0 · 30 days</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Accepted</span></td><td>Web · compare page</td></tr>
+<tr><th scope="row">L‑20877</th><td>Psyllium + Oat Fibre</td><td>Sattvik Labs</td><td>13 Dec 11:20 · v1.0 · 30 days</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Converted</span></td><td>App · matches</td></tr>
+<tr><th scope="row">L‑20802</th><td>Whey Isolate Classic</td><td>Northpeak</td><td>11 Dec 20:47 · withdrawn 12 Dec</td><td><span class="pill" style="background: #F1EFE8; color: #3C4A44">Withdrawn</span></td><td>App · product page</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+
+<!-- ORDERS -->
+<sc-if value="{{ v.orders }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div style="font-size: 13px; color: #56635D; font-weight: 600">18 to pack today · payments via Razorpay</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Orders</h1></div><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ orderChips }}" as="r" hint-placeholder-count="5"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for><a class="b" href="#">Export</a></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div class="box" style="flex: 3 1 560px; min-width: 0; overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 18%">Order</th><th scope="col" style="width: 18%">Customer</th><th scope="col" style="width: 14%">Amount</th><th scope="col" style="width: 16%">Payment</th><th scope="col" style="width: 16%">Status</th><th scope="col" style="width: 18%">Placed</th></tr></thead>
+<tbody>
+<tr><th scope="row"><button onClick="{{ pickOrder }}" style="border: 0; background: none; padding: 0; font-weight: 800; color: #1F5C46">NS‑2612‑04817</button></th><td>Ananya R.</td><td>₹2,548</td><td>UPI</td><td><span class="pill" style="background: {{ ord.bg }}; color: {{ ord.fg }}">{{ ord.label }}</span></td><td>15 Dec 10:42</td></tr>
+<tr><th scope="row">NS‑2612‑04816</th><td>Vikram S.</td><td>₹1,899</td><td>Credit card</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Paid · to pack</span></td><td>15 Dec 10:31</td></tr>
+<tr><th scope="row">NS‑2612‑04815</th><td>Farah K.</td><td>₹3,148</td><td>Netbanking · SBI</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Paid · to pack</span></td><td>15 Dec 10:02</td></tr>
+<tr><th scope="row">NS‑2612‑04811</th><td>Rohit M.</td><td>₹649</td><td>Debit card</td><td><span class="pill" style="background: #F6E0DA; color: #8A2E12">Payment failed</span></td><td>15 Dec 09:40</td></tr>
+<tr><th scope="row">NS‑2612‑04790</th><td>Leela N.</td><td>₹2,499</td><td>UPI</td><td><span class="pill" style="background: #E3EEF8; color: #1E4C78">Out for delivery</span></td><td>14 Dec 18:20</td></tr>
+<tr><th scope="row">NS‑2611‑03302</th><td>Ananya R.</td><td>₹1,899</td><td>UPI</td><td><span class="pill" style="background: #F1EFE8; color: #3C4A44">Delivered</span></td><td>22 Nov 11:05</td></tr>
+</tbody>
+</table>
+</div>
+<div class="box" style="flex: 2 1 340px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div><div style="font-size: 12px; color: #56635D; font-weight: 700">Ananya R. · Bengaluru 560038</div><h2 style="margin: 4px 0 0; font-size: 20px; font-weight: 800">NS‑2612‑04817 · ₹2,548</h2></div>
+<div style="font-size: 13px; line-height: 1.7; color: #3C4A44; background: #FAFAF7; border-radius: 12px; padding: 12px">Plant Protein Blend, Unflavoured × 1 · ₹1,899<br>Psyllium + Oat Fibre × 1 · ₹649<br>Delivery free · GST included ₹389</div>
+<div style="font-size: 13px; line-height: 1.6"><strong>Payment</strong> · UPI (Google Pay) · Razorpay pay_Qx7Z1mA9 · captured 10:42</div>
+<div style="font-size: 13px; line-height: 1.6"><strong>Shipping</strong> · {{ ord.ship }}</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ ordSteps }}" as="o" hint-placeholder-count="5"><div style="display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600"><span style="width: 20px; height: 20px; border-radius: 50%; background: {{ o.bg }}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px">{{ o.mark }}</span><span style="color: {{ o.tc }}">{{ o.label }}</span></div></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="b g" onClick="{{ advanceOrder }}">{{ ord.next }}</button><button class="b" onClick="{{ refund }}">Refund</button><button class="b" onClick="{{ go.customers }}">Customer activity</button></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- SALES FUNNEL -->
+<sc-if value="{{ v.commerce }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div style="font-size: 13px; color: #56635D; font-weight: 600">Product views to purchase · consented analytics only</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Sales funnel</h1></div><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Product views</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">{{ cf.views }}</div><div style="font-size: 12px; font-weight: 600; color: #56635D; margin-top: 4px">Unique users</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Enquiries</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">{{ cf.enq }}</div><div style="font-size: 12px; font-weight: 600; color: #56635D; margin-top: 4px">Brand contact requests</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Added to cart</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">{{ cf.cart }}</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Checkouts started</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">{{ cf.checkout }}</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Orders paid</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">{{ cf.orders }}</div><div style="font-size: 12px; font-weight: 600; color: #56635D; margin-top: 4px">{{ cf.revenue }} revenue</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Cart abandonment</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">61%</div><div style="font-size: 12px; font-weight: 600; color: #56635D; margin-top: 4px">Reminder after 4 h</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div class="box" style="flex: 2 1 520px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between"><strong style="font-size: 16px">Funnel</strong><span style="font-size: 12px; color: #56635D">Share of users who viewed a product</span></div>
+<sc-for list="{{ cfun }}" as="f" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 170px 1fr 110px; gap: 12px; align-items: center" title="{{ f.label }}: {{ f.n }}">
+<span style="font-size: 13px; font-weight: 600">{{ f.label }}</span>
+<div style="height: 22px; border-radius: 6px; background: #F1EFE8"><div class="bar" style="height: 100%; width: {{ f.pct }}; border-radius: 4px; background: #1F5C46"></div></div>
+<span style="font-size: 13px; font-weight: 700; text-align: right">{{ f.n }} · {{ f.pct }}</span>
+</div>
+</sc-for>
+</div>
+<div class="box" style="flex: 1 1 300px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<strong style="font-size: 16px">Payment methods</strong>
+<div style="display: flex; height: 26px; border-radius: 8px; overflow: hidden; gap: 2px"><div style="width: 64%; background: #1F5C46" title="UPI 64%"></div><div style="width: 17%; background: #5E8C77" title="Credit card 17%"></div><div style="width: 12%; background: #9DBDAE" title="Debit card 12%"></div><div style="width: 7%; background: #C9DBD2" title="Netbanking 7%"></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #1F5C46"></span>UPI · 64%</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #5E8C77"></span>Credit card · 17%</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #9DBDAE"></span>Debit card · 12%</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #C9DBD2"></span>Netbanking · 7%</span>
+</div>
+<div style="font-size: 13px; color: #56635D; line-height: 1.5">Payment success rate 93.8%. Most failures are UPI requests left unapproved.</div>
+</div>
+</div>
+<div class="box" style="overflow-x: auto">
+<div style="padding: 18px 20px 6px"><strong style="font-size: 16px">By product</strong></div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 28%">Product</th><th scope="col" style="width: 12%">Views</th><th scope="col" style="width: 12%">Enquiries</th><th scope="col" style="width: 12%">Added to cart</th><th scope="col" style="width: 12%">Checkouts</th><th scope="col" style="width: 12%">Bought</th><th scope="col" style="width: 12%">View → buy</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plant Protein Blend, Unflavoured</th><td>6,120</td><td>184</td><td>1,040</td><td>612</td><td>398</td><td>6.5%</td></tr>
+<tr><th scope="row">Whey Isolate Classic</th><td>4,035</td><td>96</td><td>702</td><td>390</td><td>244</td><td>6.0%</td></tr>
+<tr><th scope="row">Psyllium + Oat Fibre</th><td>2,880</td><td>61</td><td>530</td><td>318</td><td>226</td><td>7.8%</td></tr>
+<tr><th scope="row">Vitamin D3 2000 IU</th><td>2,904</td><td>22</td><td>288</td><td>140</td><td>87</td><td>3.0%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<!-- CUSTOMER ACTIVITY -->
+<sc-if value="{{ v.customers }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div><div style="font-size: 13px; color: #56635D; font-weight: 600">Per‑user journey · users who allowed analytics · access is logged</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Customer activity</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div class="box" style="flex: 1 1 280px; padding: 10px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 8px; align-items: center; height: 40px; padding: 0 12px; border-radius: 10px; background: #FAFAF7; margin-bottom: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56635D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="font-size: 13px; color: #56635D">Search by name, phone or order</span></div>
+<sc-for list="{{ custList }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.pick }}" style="text-align: left; border: 0; border-radius: 12px; padding: 12px; background: {{ c.bg }}; display: flex; gap: 10px; align-items: center"><span style="width: 34px; height: 34px; border-radius: 50%; background: #E6EFE9; color: #1F5C46; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex: none">{{ c.ini }}</span><span style="flex: 1"><strong style="font-size: 14px">{{ c.name }}</strong><br><span style="font-size: 12px; color: #56635D">{{ c.meta }}</span></span></button>
+</sc-for>
+</div>
+<div class="box" style="flex: 3 1 560px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px"><div><div style="font-size: 12px; color: #56635D; font-weight: 700">{{ cu.meta }}</div><h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 800">{{ cu.name }}</h2></div><span class="pill" style="background: #E6EFE9; color: #1F5C46; align-self: flex-start">Analytics consent on</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Clicked</div><strong style="font-size: 20px">{{ cu.clicks }}</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Viewed</div><strong style="font-size: 20px">{{ cu.views }}</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Enquired</div><strong style="font-size: 20px">{{ cu.enq }}</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Added to cart</div><strong style="font-size: 20px">{{ cu.cart }}</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Bought</div><strong style="font-size: 20px">{{ cu.bought }}</strong></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ evChips }}" as="r" hint-placeholder-count="6"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ timeline }}" as="e" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 110px 26px 1fr; gap: 10px; align-items: start">
+<span style="font-size: 12px; color: #56635D; font-weight: 600; padding-top: 3px">{{ e.when }}</span>
+<div style="display: flex; flex-direction: column; align-items: center; height: 100%"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{ e.color }}; margin-top: 5px; flex: none"></span><span style="width: 2px; flex: 1; min-height: 22px; background: #ECEAE3"></span></div>
+<div style="padding-bottom: 14px"><span class="pill" style="background: {{ e.bg }}; color: {{ e.fg }}">{{ e.type }}</span> <span style="font-size: 14px; font-weight: 600">{{ e.text }}</span><div style="font-size: 12px; color: #56635D; margin-top: 3px">{{ e.sub }}</div></div>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #56635D; line-height: 1.5">Shows app and web events only, never health answers or lab values. Opening this view is recorded in the audit log.</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- SIGN IN + MFA -->
+<sc-if value="{{ v.signin }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="min-height: 900px; display: flex; align-items: center; justify-content: center; padding: 24px">
+<div style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 10px"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1F5C46"></rect><path d="M10 22c0-7 5-11 14-11-1 8-5 12-12 12" fill="none" stroke="#C8E66B" stroke-width="2.4" stroke-linecap="round"></path><path d="M10 25c2-4 5-7 9-9" fill="none" stroke="#C8E66B" stroke-width="2.4" stroke-linecap="round"></path></svg><strong style="font-size: 18px">Nutrisign console</strong></div>
+<div class="box" style="padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{ signStep1 }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em">Sign in</h1>
+<p style="margin: 0; font-size: 14px; color: #56635D; line-height: 1.5">For Nutrisign staff and approved brand users.</p>
+<label class="fld">Work email<input value="meera.k@nutrisign.in"></input></label>
+<label class="fld">Password<input type="password" value="password123"></input></label>
+<button class="b p" style="justify-content: center; min-height: 48px" onClick="{{ toMfa }}">Continue</button>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><a href="#" onClick="{{ demo.forgot }}">Forgot password?</a><button onClick="{{ asBrand }}" style="border: 0; background: none; padding: 0; color: #1F5C46; font-weight: 700; font-size: 13px">Demo: sign in as a brand user</button></div>
+</sc-if>
+<sc-if value="{{ signStep2 }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em">Two‑step verification</h1>
+<p style="margin: 0; font-size: 14px; color: #56635D; line-height: 1.5">Enter the 6‑digit code from your authenticator app. Required for every privileged role.</p>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<div style="height: 54px; border-radius: 12px; border: 1.5px solid #D9D7CE; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">3</div>
+<div style="height: 54px; border-radius: 12px; border: 1.5px solid #D9D7CE; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">8</div>
+<div style="height: 54px; border-radius: 12px; border: 1.5px solid #D9D7CE; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">0</div>
+<div style="height: 54px; border-radius: 12px; border: 1.5px solid #D9D7CE; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">5</div>
+<div style="height: 54px; border-radius: 12px; border: 1.5px solid #D9D7CE; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">1</div>
+<div style="height: 54px; border-radius: 12px; border: 2px solid #1F5C46"></div>
+</div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; color: #3C4A44"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #1F5C46; margin: 0"></input>Trust this browser for 12 hours</label>
+<button class="b p" style="justify-content: center; min-height: 48px" onClick="{{ verify }}">Verify and sign in</button>
+<span style="font-size: 12px; color: #56635D">Lost your device? Use a recovery code or ask a platform administrator.</span>
+</sc-if>
+</div>
+<p style="margin: 0; font-size: 12px; color: #56635D; text-align: center; line-height: 1.5">Every sign‑in and privileged action is recorded in the audit log.</p>
+</div>
+</div>
+</sc-if>
+
+<!-- USERS AND ROLES -->
+<sc-if value="{{ v.users }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div style="font-size: 13px; color: #56635D; font-weight: 600">Least‑privilege access · MFA required for staff</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Users and roles</h1></div><button class="b p" onClick="{{ invite }}">+ Invite user</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div class="box" style="padding: 16px"><strong style="font-size: 14px">Platform administrator</strong><div style="font-size: 12px; color: #56635D; line-height: 1.5; margin-top: 4px">Users, roles, configuration, audit. 2 people.</div></div>
+<div class="box" style="padding: 16px"><strong style="font-size: 14px">Catalogue reviewer</strong><div style="font-size: 12px; color: #56635D; line-height: 1.5; margin-top: 4px">Approve, reject, suspend products and documents. 4 people.</div></div>
+<div class="box" style="padding: 16px"><strong style="font-size: 14px">Clinical / regulatory admin</strong><div style="font-size: 12px; color: #56635D; line-height: 1.5; margin-top: 4px">Safety rules, evidence grades, market rules. 2 people.</div></div>
+<div class="box" style="padding: 16px"><strong style="font-size: 14px">Dietitian · Support · Brand user</strong><div style="font-size: 12px; color: #56635D; line-height: 1.5; margin-top: 4px">Flagged cases; limited account help; own brand data only.</div></div>
+</div>
+<div class="box" style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 26%">Person</th><th scope="col" style="width: 22%">Role</th><th scope="col" style="width: 14%">MFA</th><th scope="col" style="width: 18%">Last active</th><th scope="col" style="width: 20%">Health data access</th></tr></thead>
+<tbody>
+<tr><th scope="row">Meera K.<br><span style="font-size: 12px; color: #56635D; font-weight: 500">meera.k@nutrisign.in</span></th><td>Catalogue reviewer</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">On</span></td><td>Now</td><td>None</td></tr>
+<tr><th scope="row">Dr S. Iyer<br><span style="font-size: 12px; color: #56635D; font-weight: 500">s.iyer@nutrisign.in</span></th><td>Clinical / regulatory admin</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">On</span></td><td>Today 08:12</td><td>Rules only, no profiles</td></tr>
+<tr><th scope="row">Rahul P.<br><span style="font-size: 12px; color: #56635D; font-weight: 500">rahul.p@nutrisign.in</span></th><td>Dietitian</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">On</span></td><td>Yesterday</td><td>Flagged cases, logged</td></tr>
+<tr><th scope="row">Neha S.<br><span style="font-size: 12px; color: #56635D; font-weight: 500">neha.s@nutrisign.in</span></th><td>Customer support</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">On</span></td><td>Today 09:30</td><td>None by default</td></tr>
+<tr><th scope="row">Arjun M.<br><span style="font-size: 12px; color: #56635D; font-weight: 500">arjun@greenfold.example</span></th><td>Brand user · Greenfold</td><td><span class="pill" style="background: #FFF1DC; color: #7A4A0B">Pending</span></td><td>Invited 14 Dec</td><td>Never</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<!-- BRANDS -->
+<sc-if value="{{ v.brands }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div style="font-size: 13px; color: #56635D; font-weight: 600">38 brands · 4 onboarding</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Brands</h1></div><button class="b p" onClick="{{ go.brandHome }}">View as Greenfold</button></div>
+<div class="box" style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 22%">Brand</th><th scope="col" style="width: 20%">Legal entity</th><th scope="col" style="width: 14%">Markets</th><th scope="col" style="width: 12%">Products</th><th scope="col" style="width: 16%">Onboarding</th><th scope="col" style="width: 16%">Commercial plan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Greenfold</th><td>Greenfold Foods Pvt Ltd</td><td>IN</td><td>6 live · 1 draft</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Verified</span></td><td>CPL · 30‑day window</td></tr>
+<tr><th scope="row">Northpeak</th><td>Northpeak Nutrition LLP</td><td>IN, AE</td><td>9 live · 1 suspended</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Verified</span></td><td>Commission 8%</td></tr>
+<tr><th scope="row">Sattvik Labs</th><td>Sattvik Life Sciences Ltd</td><td>IN</td><td>4 live · 1 in review</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Verified</span></td><td>Listing fee</td></tr>
+<tr><th scope="row">Kaya Nutrition</th><td>Kaya Wellness Pvt Ltd</td><td>IN</td><td>3 live · 1 changes</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Verified</span></td><td>Subscription</td></tr>
+<tr><th scope="row">Rootwise</th><td>Rootwise Organics Pvt Ltd</td><td>IN (requested)</td><td>0</td><td><span class="pill" style="background: #FFF1DC; color: #7A4A0B">Documents due</span></td><td>Not set</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<!-- INCIDENTS -->
+<sc-if value="{{ v.incidents }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div><div style="font-size: 13px; color: #56635D; font-weight: 600">Complaints and adverse events</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Incidents</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div class="box" style="flex: 1 1 300px; padding: 8px; display: flex; flex-direction: column; gap: 4px">
+<button onClick="{{ demo.inc42 }}" style="text-align: left; border: 0; border-radius: 12px; padding: 12px; background: #F1EFE8; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; justify-content: space-between"><strong style="font-size: 14px">#42 · Adverse event</strong><span style="font-size: 11px; font-weight: 800; color: #8A2E12">Triage today</span></span><span style="font-size: 12px; color: #56635D">Curcumin Phytosome 500 · reported 14 Dec</span></button>
+<button onClick="{{ demo.inc41 }}" style="text-align: left; border: 0; border-radius: 12px; padding: 12px; background: #fff; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; justify-content: space-between"><strong style="font-size: 14px">#41 · Expired COA</strong><span style="font-size: 11px; font-weight: 800; color: #1E4C78">Investigating</span></span><span style="font-size: 12px; color: #56635D">Omega‑3 Fish Oil 1000 · suspended</span></button>
+<button onClick="{{ demo.inc39 }}" style="text-align: left; border: 0; border-radius: 12px; padding: 12px; background: #fff; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; justify-content: space-between"><strong style="font-size: 14px">#39 · Complaint</strong><span style="font-size: 11px; font-weight: 800; color: #1F5C46">Closed</span></span><span style="font-size: 12px; color: #56635D">Wrong price shown · resolved 09 Dec</span></button>
+</div>
+<div class="box" style="flex: 2 1 520px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px"><div><div style="font-size: 12px; color: #56635D; font-weight: 700">Adverse event · reported in app · 14 Dec 19:20</div><h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 800">Stomach upset after starting Curcumin Phytosome 500</h2></div><span class="pill" style="background: {{ inc.bg }}; color: {{ inc.fg }}; align-self: flex-start">{{ inc.label }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Severity (user)</div><strong>Mild</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Product status</div><strong>Changes requested</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Similar reports</div><strong>1 in 30 days</strong></div>
+<div style="background: #FAFAF7; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #56635D">Assigned to</div><strong>Rahul P., dietitian</strong></div>
+</div>
+<div style="font-size: 13px; line-height: 1.6; color: #3C4A44; background: #FAFAF7; border-radius: 12px; padding: 14px">User's words: "Mild stomach upset for 3 days after starting it. Stopped yesterday, feeling better." Health profile access for this case was granted to the assigned dietitian only and is logged.</div>
+<label class="fld">Investigation note<textarea rows="3" style="resize: vertical">Contacted user via in‑app message; advised to stay off and consult doctor if symptoms return. Asked brand for batch COA.</textarea></label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="b" onClick="{{ escalate }}">Escalate to clinical admin</button><button class="b" onClick="{{ suspend }}" style="color: #8A2E12">Suspend product</button><button class="b g" onClick="{{ closeInc }}">Close with record</button></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- AUDIT LOG -->
+<sc-if value="{{ v.audit }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div style="font-size: 13px; color: #56635D; font-weight: 600">Tamper‑evident · append‑only · hash‑chained</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Audit log</h1></div><a class="b" href="#" onClick="{{ demo.export }}">Export (logged)</a></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ auditChips }}" as="r" hint-placeholder-count="5"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div>
+<div class="box" style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 16%">Time</th><th scope="col" style="width: 16%">Actor</th><th scope="col" style="width: 16%">Type</th><th scope="col" style="width: 38%">Event</th><th scope="col" style="width: 14%">Hash</th></tr></thead>
+<tbody>
+<tr><td>15 Dec 09:42</td><th scope="row">Consumer u‑8812</th><td><span class="pill" style="background: #E3EEF8; color: #1E4C78">Lead sharing</span></td><td>Shared name, mobile, city with Greenfold for product enquiry (consent v1.0, 30 days)</td><td style="font-family: monospace; font-size: 12px">9f3a…c21</td></tr>
+<tr><td>15 Dec 09:15</td><th scope="row">Meera K.</th><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Product review</span></td><td>Approved Magnesium Bisglycinate 200 for India; reason recorded</td><td style="font-family: monospace; font-size: 12px">71be…08d</td></tr>
+<tr><td>15 Dec 08:58</td><th scope="row">Dr S. Iyer</th><td><span class="pill" style="background: #FFF1DC; color: #7A4A0B">Rule change</span></td><td>Proposed MED‑ANTICOAG‑03 v2.4; 48 / 48 tests pass</td><td style="font-family: monospace; font-size: 12px">c40d…e7a</td></tr>
+<tr><td>15 Dec 08:31</td><th scope="row">Rahul P.</th><td><span class="pill" style="background: #F6E0DA; color: #8A2E12">Sensitive access</span></td><td>Opened health profile of u‑5530 for incident #42</td><td style="font-family: monospace; font-size: 12px">2a99…41f</td></tr>
+<tr><td>15 Dec 08:05</td><th scope="row">Consumer u‑7741</th><td><span class="pill" style="background: #EDE7F8; color: #4B2F86">Consent</span></td><td>Withdrew marketing consent (v1.1)</td><td style="font-family: monospace; font-size: 12px">e8c2…9b0</td></tr>
+<tr><td>15 Dec 07:50</td><th scope="row">Meera K.</th><td><span class="pill" style="background: #F1EFE8; color: #3C4A44">Sign‑in</span></td><td>Signed in with MFA from Bengaluru</td><td style="font-family: monospace; font-size: 12px">5d17…a63</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<!-- BRAND PORTAL: DASHBOARD -->
+<sc-if value="{{ v.brandHome }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div style="font-size: 13px; color: #56635D; font-weight: 600">Greenfold · India · last 30 days</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Brand dashboard</h1></div><button class="b p" onClick="{{ go.editor }}">+ Submit a product</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Impressions</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">48,210</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Eligible views</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">21,904</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Seller clicks</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">1,612</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Leads received</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">184</div></div>
+<div class="box" style="padding: 18px"><div style="font-size: 13px; color: #56635D; font-weight: 600">Attributed sales</div><div style="font-size: 28px; font-weight: 800; margin-top: 6px">312</div><div style="font-size: 12px; color: #56635D; margin-top: 4px">Where tracking is available</div></div>
+</div>
+<div style="display: flex; gap: 10px; padding: 14px 16px; border-radius: 14px; background: #E6EFE9; font-size: 13px; line-height: 1.5; color: #1E3D31">You see only aggregate numbers and leads consumers chose to share with Greenfold. Consumer health profiles are never visible to brands, and payments never change ranking.</div>
+<div class="box" style="overflow-x: auto">
+<div style="padding: 18px 20px 6px"><strong style="font-size: 16px">Your products</strong></div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 34%">Product</th><th scope="col" style="width: 22%">Status</th><th scope="col" style="width: 14%">Eligible views</th><th scope="col" style="width: 14%">Clicks</th><th scope="col" style="width: 16%">Action</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plant Protein Blend, Unflavoured</th><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Approved · India</span></td><td>14,220</td><td>1,104</td><td><button class="b" onClick="{{ go.editor }}" style="min-height: 34px">Edit</button></td></tr>
+<tr><th scope="row">Plant Protein Blend, Cocoa</th><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Approved · India</span></td><td>7,684</td><td>508</td><td><button class="b" onClick="{{ go.editor }}" style="min-height: 34px">Edit</button></td></tr>
+<tr><th scope="row">Vitamin D3 2000 IU</th><td><span class="pill" style="background: #E3EEF8; color: #1E4C78">In review</span></td><td>—</td><td>—</td><td><button class="b" onClick="{{ go.editor }}" style="min-height: 34px">View</button></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<!-- BRAND PORTAL: LEADS -->
+<sc-if value="{{ v.brandLeads }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div><div style="font-size: 13px; color: #56635D; font-weight: 600">Only people who asked Greenfold to contact them</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Leads shared with us</h1></div>
+<div class="box" style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 16%">Name</th><th scope="col" style="width: 16%">Mobile</th><th scope="col" style="width: 12%">City</th><th scope="col" style="width: 22%">Product</th><th scope="col" style="width: 16%">Contact until</th><th scope="col" style="width: 18%">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ananya</th><td>+91 98765 •••••</td><td>Bengaluru</td><td>Plant Protein Blend</td><td>14 Jan 2027</td><td><button class="b" onClick="{{ acceptLead }}" style="min-height: 34px">{{ leadBtn }}</button></td></tr>
+<tr><th scope="row">Vikram</th><td>+91 99000 •••••</td><td>Pune</td><td>Plant Protein Blend, Cocoa</td><td>12 Jan 2027</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Contacted</span></td></tr>
+<tr><th scope="row">Farah</th><td>+91 98450 •••••</td><td>Hyderabad</td><td>Plant Protein Blend</td><td>10 Jan 2027</td><td><span class="pill" style="background: #E6EFE9; color: #1F5C46">Converted</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #56635D">Full numbers appear once you accept a lead. Bulk export of consumer data is not available. A consumer can withdraw at any time, and the lead disappears from this list.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="position: fixed; right: 28px; bottom: 28px; padding: 14px 18px; border-radius: 14px; background: #13201B; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.25)">{{ toast }}</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["overview","analytics","products","editor","review","rules","leads","signin","users","brands","incidents","audit","brandHome","brandLeads","orders","commerce","customers"],"default":"overview"},"role":{"editor":"enum","options":["admin","brand"],"default":"admin"},"tab":{"editor":"enum","options":["details","composition","media","markets","claims"],"default":"details"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const set = (o) => this.setState(o);
+    const view = st.view || this.props.start || 'overview';
+    const views = ['overview', 'analytics', 'products', 'editor', 'review', 'rules', 'leads', 'signin', 'users', 'brands', 'incidents', 'audit', 'brandHome', 'brandLeads', 'orders', 'commerce', 'customers'];
+    const v = {}, go = {}, nc = {};
+    const role = st.role || this.props.role || (['brandHome', 'brandLeads'].includes(view) ? 'brand' : 'admin');
+    views.forEach((k) => { v[k] = view === k; go[k] = () => set({ view: k, role: ['brandHome', 'brandLeads'].includes(k) ? 'brand' : (k === 'editor' ? role : (k === 'signin' ? role : 'admin')), mfa: false }); nc[k] = view === k ? 'nav on' : 'nav'; });
+    const toast = (m) => { set({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2400); };
+    const chips = (key, opts, def) => opts.map((o) => ({ label: o, cls: (st[key] || def) === o ? 'b p' : 'b', pick: () => set({ [key]: o }) }));
+
+    const range = st.range || '30 days';
+    const mult = range === '7 days' ? 0.24 : range === '90 days' ? 2.9 : 1;
+    const fmt = (n) => Math.round(n).toLocaleString('en-IN');
+    const incState = st.inc || 'Open · triage';
+    const incStyles = { 'Open · triage': ['#F6E0DA', '#8A2E12'], 'Escalated': ['#FFF1DC', '#7A4A0B'], 'Product suspended': ['#FFF1DC', '#7A4A0B'], 'Closed': ['#E6EFE9', '#1F5C46'] };
+    const EV = { Clicked: { color: '#9DBDAE', bg: '#F1EFE8', fg: '#3C4A44' }, Viewed: { color: '#1E4C78', bg: '#E3EEF8', fg: '#1E4C78' }, Enquired: { color: '#4B2F86', bg: '#EDE7F8', fg: '#4B2F86' }, Cart: { color: '#9A5B0B', bg: '#FFF1DC', fg: '#7A4A0B' }, Bought: { color: '#1F5C46', bg: '#E6EFE9', fg: '#1F5C46' } };
+    const CU = [
+      { name: 'Ananya R.', ini: 'AR', meta: 'Bengaluru · iOS · customer since Nov', clicks: 46, views: 12, enq: 1, cart: 3, bought: 2, ev: [
+        ['Bought', '15 Dec 10:42', 'Paid ₹2,548 by UPI', 'Order NS‑2612‑04817 · 2 items'],
+        ['Cart', '15 Dec 10:39', 'Added Psyllium + Oat Fibre', 'From Matches · fibre filter'],
+        ['Cart', '15 Dec 10:37', 'Added Plant Protein Blend', 'From product page · Add to cart'],
+        ['Viewed', '15 Dec 10:35', 'Compared Plant Protein Blend and Whey Isolate', 'Compare screen · 48 s'],
+        ['Enquired', '15 Dec 09:42', 'Asked Greenfold to contact her', 'Consent v1.0 · lead L‑20931'],
+        ['Viewed', '15 Dec 09:40', 'Opened Plant Protein Blend', 'Source: Matches · fit rank 1'],
+        ['Clicked', '15 Dec 09:38', 'Searched "protein powder vegetarian"', '6 results'],
+        ['Clicked', '15 Dec 09:31', 'Opened app from Google search', 'Landing: /p/greenfold‑plant‑protein‑blend']] },
+      { name: 'Vikram S.', ini: 'VS', meta: 'Pune · Android · first visit today', clicks: 18, views: 5, enq: 0, cart: 1, bought: 1, ev: [
+        ['Bought', '15 Dec 10:31', 'Paid ₹1,899 by credit card', 'Order NS‑2612‑04816'],
+        ['Cart', '15 Dec 10:28', 'Buy now on Plant Protein Blend, Cocoa', 'Skipped cart'],
+        ['Viewed', '15 Dec 10:20', 'Opened Plant Protein Blend, Cocoa', 'Source: shared link'],
+        ['Clicked', '15 Dec 10:18', 'Opened app from a shared link', 'utm_source=whatsapp']] },
+      { name: 'Rohit M.', ini: 'RM', meta: 'Delhi · Android · abandoned checkout', clicks: 22, views: 7, enq: 0, cart: 1, bought: 0, ev: [
+        ['Cart', '15 Dec 09:40', 'Payment failed by debit card', 'Bank declined · cart saved · reminder at 1:40 pm'],
+        ['Cart', '15 Dec 09:36', 'Added Psyllium + Oat Fibre', 'From Matches'],
+        ['Viewed', '15 Dec 09:30', 'Opened Psyllium + Oat Fibre', 'Source: search "fibre"'],
+        ['Clicked', '15 Dec 09:28', 'Searched "fibre"', '6 results']] },
+      { name: 'Leela N.', ini: 'LN', meta: 'Chennai · Web · enquiries only', clicks: 31, views: 9, enq: 2, cart: 0, bought: 0, ev: [
+        ['Enquired', '14 Dec 18:05', 'Asked Northpeak to contact her', 'Lead L‑20918 · accepted'],
+        ['Viewed', '14 Dec 18:01', 'Opened /compare/whey‑vs‑plant‑protein', 'Web · from Google'],
+        ['Enquired', '13 Dec 20:10', 'Asked Sattvik Labs to contact her', 'Lead L‑20870'],
+        ['Clicked', '13 Dec 20:02', 'Opened web from Instagram ad', 'utm_campaign=winter_protein']] }
+    ];
+    const cuSel = st.cu || 0;
+    const tab = st.tab || this.props.tab || 'details';
+    const et = {}; ['details', 'composition', 'media', 'markets', 'claims'].forEach((k) => et[k] = tab === k);
+
+    const qItems = [
+      { name: 'Magnesium Bisglycinate 200', meta: 'Sattvik Labs · product · resubmitted', sla: '6 h left', slaColor: '#1F5C46' },
+      { name: 'Curcumin Phytosome 500', meta: 'Kaya Nutrition · claim wording', sla: 'Past SLA', slaColor: '#8A2E12' },
+      { name: 'Vitamin D3 2000 IU', meta: 'Greenfold · new product', sla: '22 h left', slaColor: '#1F5C46' },
+      { name: 'GMP certificate renewal', meta: 'Northpeak · document', sla: 'Past SLA', slaColor: '#8A2E12' }
+    ];
+    const qSel = st.q || 0;
+    const dec = st.decision || 'In review';
+    const decStyles = { 'In review': ['#E3EEF8', '#1E4C78'], 'Approved · India': ['#E6EFE9', '#1F5C46'], 'Changes requested': ['#FFF1DC', '#7A4A0B'], 'Rejected': ['#F6E0DA', '#8A2E12'] };
+    const ruleState = st.rule || 'Awaiting second approval';
+    const ruleStyles = { 'Awaiting second approval': ['#FFF1DC', '#7A4A0B'], 'Published v2.4': ['#E6EFE9', '#1F5C46'] };
+    const submitted = !!st.submitted;
+    const steps = ['Draft', 'Submitted', 'In review', 'Changes requested', 'Approved for market'];
+    const at = submitted ? 2 : 3;
+
+    const dauBase = [612, 640, 655, 702, 690, 588, 560, 720, 748, 760, 802, 790, 670, 640, 830, 868, 890, 912, 905, 780, 742, 940, 966, 1004, 1022, 1010, 880, 850, 1060, 1094];
+    const maxD = 1094;
+
+    const demo = {
+      csv: () => toast('CSV export started'),
+      export: () => toast('Export started and recorded in the audit log'),
+      comment: () => toast('Comment added to rule v2.4'),
+      rollback: () => toast('Rollback to v2.2 needs a second reviewer'),
+      forgot: () => toast('Reset link sent to your work email'),
+      inc42: () => toast('Showing incident #42'),
+      inc41: () => toast('Incident #41: COA expired, product hidden while investigating'),
+      inc39: () => toast('Incident #39 was closed on 12 Dec')
+    };
+    return {
+      demo,
+      v, go, nc,
+      ranges: chips('range', ['7 days', '30 days', '90 days'], '30 days'),
+      k: { users: fmt(4280 * mult), completion: range === '7 days' ? '63%' : '61%', eligible: '87%', ctr: '7.4%', leads: fmt(363 * mult) },
+      funnel: [
+        { label: 'Installed or opened', pct: '100%', n: fmt(4280 * mult) },
+        { label: 'Gave health consent', pct: '82%', n: fmt(3510 * mult) },
+        { label: 'Completed assessment', pct: '61%', n: fmt(2611 * mult) },
+        { label: 'Viewed a match', pct: '54%', n: fmt(2311 * mult) },
+        { label: 'Compared products', pct: '21%', n: fmt(899 * mult) },
+        { label: 'Added to cart', pct: '19%', n: fmt(813 * mult) },
+        { label: 'Paid for an order', pct: '11%', n: fmt(471 * mult) }
+      ],
+      platforms: chips('platform', ['All', 'iOS', 'Android', 'Web'], 'All'),
+      a: { sessions: fmt(38420 * mult), median: '4m 12s', searches: fmt(14630 * mult), zero: '11%', organic: fmt(9870 * mult) },
+      entries: [
+        { label: 'Google search', pct: '34%', w: '100%' },
+        { label: 'Direct / home screen', pct: '29%', w: '85%' },
+        { label: 'Shared product link', pct: '14%', w: '41%' },
+        { label: 'Instagram ads', pct: '13%', w: '38%' },
+        { label: 'Reminder notification', pct: '10%', w: '29%' }
+      ],
+      exits: [
+        { label: 'Assessment · medicines', pct: '27%', w: '100%' },
+        { label: 'Consent centre', pct: '18%', w: '67%' },
+        { label: 'Matches list', pct: '16%', w: '59%' },
+        { label: 'Lab results', pct: '12%', w: '44%' },
+        { label: 'Seller hand‑off', pct: '9%', w: '33%' }
+      ],
+      dau: dauBase.map((n, i) => ({ day: i + 1, n: fmt(n), h: Math.round((n / maxD) * 100) + '%' })),
+      statusChips: chips('status', ['All', 'Approved', 'In review', 'Changes requested', 'Suspended'], 'All'),
+      importCsv: () => toast('Dry run: 48 rows valid, 2 rows with errors. Nothing published yet.'),
+      edTabs: [['details', 'Details'], ['composition', 'Composition'], ['media', 'Images and documents'], ['markets', 'Market and sellers'], ['claims', 'Claims']].map(([k, l]) => ({ label: l, cls: tab === k ? 'b p' : 'b', pick: () => set({ tab: k }) })),
+      et,
+      up: st.uploaded ? { label: 'Uploaded · unverified', bg: '#E3EEF8', fg: '#1E4C78' } : { label: 'Requested by reviewer', bg: '#FFF1DC', fg: '#7A4A0B' },
+      uploadFile: () => { set({ uploaded: true }); toast('Stability study 2026.pdf uploaded · marked unverified until reviewed'); },
+      saveDraft: () => toast('Draft saved · version 3'),
+      submitReview: () => { set({ submitted: true }); toast('Submitted. Reviewers notified; material change triggers re-review.'); },
+      pipeline: steps.map((l, i) => ({ label: l, mark: i < at ? '✓' : String(i + 1), bg: i < at ? '#1F5C46' : i === at ? '#C8E66B' : '#F1EFE8', fg: i < at ? '#fff' : '#13201B', tc: i <= at ? '#13201B' : '#56635D' })),
+      queue: qItems.map((q, i) => Object.assign({}, q, { bg: i === qSel ? '#F1EFE8' : '#fff', pick: () => set({ q: i }) })),
+      decision: { label: dec, bg: decStyles[dec][0], fg: decStyles[dec][1] },
+      approve: () => { set({ decision: 'Approved · India' }); toast('Approved for India · purchase route live · logged to audit'); },
+      changes: () => { set({ decision: 'Changes requested' }); toast('Changes requested · brand notified'); },
+      reject: () => { set({ decision: 'Rejected' }); toast('Rejected · reason logged'); },
+      rule: { label: ruleState, bg: ruleStyles[ruleState][0], fg: ruleStyles[ruleState][1] },
+      approveRule: () => { set({ rule: 'Published v2.4' }); toast('v2.4 published · prior decisions remain auditable under v2.3'); },
+      orderChips: chips('ostat', ['All', 'To pack', 'Shipped', 'Failed', 'Refunds'], 'All'),
+      ord: [{ label: 'Paid · to pack', bg: '#E6EFE9', fg: '#1F5C46', next: 'Mark packed', ship: 'Not shipped yet' }, { label: 'Packed', bg: '#E6EFE9', fg: '#1F5C46', next: 'Ship with Delhivery', ship: 'Packed 4:10 pm, awaiting pickup' }, { label: 'Shipped', bg: '#E3EEF8', fg: '#1E4C78', next: 'Mark delivered', ship: 'Delhivery AWB 1490 2201 7731' }, { label: 'Delivered', bg: '#F1EFE8', fg: '#3C4A44', next: 'Delivered ✓', ship: 'Delivered, signed by customer' }, { label: 'Refunded', bg: '#FFF1DC', fg: '#7A4A0B', next: 'Refunded', ship: 'Refund ₹2,548 to UPI, 5–7 days' }][st.ostep || 0],
+      ordSteps: ['Paid', 'Packed', 'Shipped', 'Delivered'].map((l, i) => ({ label: l, mark: i <= Math.min(st.ostep || 0, 3) ? '✓' : '', bg: i <= Math.min(st.ostep || 0, 3) && (st.ostep || 0) !== 4 ? '#1F5C46' : '#D9D7CE', tc: i <= (st.ostep || 0) ? '#13201B' : '#56635D' })),
+      pickOrder: () => set({ ostep: st.ostep || 0 }),
+      advanceOrder: () => { const n = Math.min((st.ostep || 0) + 1, 3); set({ ostep: n }); toast(['', 'Marked packed · customer notified', 'Shipped · tracking sent by SMS and in app', 'Delivered · review request scheduled'][n]); },
+      refund: () => { set({ ostep: 4 }); toast('Refund started through Razorpay · logged'); },
+      cf: { views: fmt(16050 * mult), enq: fmt(363 * mult), cart: fmt(2560 * mult), checkout: fmt(1460 * mult), orders: fmt(955 * mult), revenue: '₹' + fmt(1987000 * mult) },
+      cfun: [['Viewed a product', 16050], ['Enquired', 363], ['Added to cart', 2560], ['Started checkout', 1460], ['Paid', 955]].map(([l, n]) => ({ label: l, n: fmt(n * mult), pct: (Math.round(n / 16050 * 1000) / 10) + '%' })),
+      custList: CU.map((c, i) => ({ name: c.name, ini: c.ini, meta: c.meta, bg: i === cuSel ? '#F1EFE8' : '#fff', pick: () => set({ cu: i }) })),
+      cu: CU[cuSel],
+      evChips: chips('ev', ['All', 'Clicked', 'Viewed', 'Enquired', 'Cart', 'Bought'], 'All'),
+      timeline: CU[cuSel].ev.filter((e) => (st.ev || 'All') === 'All' || e[0] === st.ev).map(([type, when, text, sub]) => Object.assign({ type, when, text, sub }, EV[type])),
+      showSide: view !== 'signin', isAdmin: role !== 'brand', isBrand: role === 'brand',
+      who: role === 'brand' ? { initials: 'AM', name: 'Arjun M.', role: 'Brand user · Greenfold' } : { initials: 'MK', name: 'Meera K.', role: 'Catalogue reviewer · MFA on' },
+      signStep1: !st.mfa, signStep2: !!st.mfa,
+      toMfa: () => set({ mfa: true }),
+      verify: () => { set({ mfa: false, view: 'overview', role: 'admin' }); toast('Signed in with MFA · logged'); },
+      asBrand: () => set({ view: 'brandHome', role: 'brand', mfa: false }),
+      invite: () => toast('Invite sent · role and MFA required on first sign-in'),
+      inc: { label: incState, bg: incStyles[incState][0], fg: incStyles[incState][1] },
+      escalate: () => { set({ inc: 'Escalated' }); toast('Escalated to Dr S. Iyer · SLA 24 h'); },
+      suspend: () => { set({ inc: 'Product suspended' }); toast('Product and purchase routes suppressed · affected users will be notified'); },
+      closeInc: () => { set({ inc: 'Closed' }); toast('Incident closed with record'); },
+      auditChips: chips('audit', ['All', 'Consent', 'Product review', 'Rule change', 'Lead sharing', 'Sensitive access'], 'All'),
+      leadBtn: st.leadAcc ? 'Accepted ✓' : 'Accept lead',
+      acceptLead: () => { set({ leadAcc: true }); toast('Lead accepted · full number visible · logged'); },
+      hasToast: !!st.toast, toast: st.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

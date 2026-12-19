@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrisign · Admin web demo</title>
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/preact.min.js"></script>
+<script src="assets/dc-runtime.js"></script>
+<script src="assets/demo.js"></script>
+</head>
+<body class="admin-wrap">
+<select class="picker" id="picker" aria-label="Jump to page"></select>
+<div id="app"></div>
+<nav class="screens" id="list" aria-label="Admin pages" hidden></nav>
+<button class="jump" id="jump" type="button" aria-expanded="false">All admin pages</button>
+<script>
+Demo.topbar('admin');
+const list = document.getElementById('list'), jump = document.getElementById('jump');
+jump.onclick = () => { list.hidden = !list.hidden; jump.setAttribute('aria-expanded', String(!list.hidden)); jump.textContent = list.hidden ? 'All admin pages' : 'Close'; jump.style.bottom = list.hidden ? '16px' : 'calc(52vh + 28px)'; };
+Demo.prototype({ file: 'AdminWeb', groups: Demo.ADMIN, stateKey: 'view', defaultKey: 'overview',
+  mountEl: document.getElementById('app'), listEl: list, selectEl: document.getElementById('picker') });
+</script>
+</body>
+</html>

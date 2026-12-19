@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nutrisign consumer app prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F5C46}a:hover{color:#123B2D}
+button{font:inherit;color:inherit;cursor:pointer}
+.scr>*{flex-shrink:0}
+.scr{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.sheet{animation:up .4s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{transform:translateY(100%)}}
+.scrim{animation:fade .3s both}@keyframes fade{from{opacity:0}}
+.spin2{transform-origin:42px 42px;animation:spin 1s linear infinite}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{from{transform:scale(.4);opacity:0}}
+.ring{animation:ring 1.2s cubic-bezier(.3,.7,.2,1) both}@keyframes ring{from{stroke-dashoffset:276}}
+.bar{transform-origin:left;animation:grow .9s .15s cubic-bezier(.3,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}
+.spin{transform-origin:120px 120px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.chip{border:1.5px solid #D9D7CE;background:#fff;border-radius:99px;padding:9px 14px;font-size:14px;font-weight:600;min-height:40px;transition:all .2s}
+.chip.on{background:#1F5C46;border-color:#1F5C46;color:#fff}
+.sw{width:50px;height:30px;border-radius:99px;border:0;background:#CFCCC2;position:relative;transition:background .25s;flex:none}
+.sw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,.7,.2,1);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:#1F5C46}.sw.on span{transform:translateX(20px)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;border:0;background:#13201B;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.alt{background:#fff;color:#13201B;border:1.5px solid #D9D7CE}.btn.off{opacity:.4}
+.card{background:#fff;border-radius:20px;border:1px solid #E7E5DD}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;font-size:11px;font-weight:700;color:#56635D;padding:8px 0;min-height:52px}.tab.on{color:#13201B}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F5F0; color: #13201B; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+
+<!-- U1 WELCOME -->
+<sc-if value="{{ s.welcome }}" hint-placeholder-val="{{ true }}">
+<div class="scr" style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 60px 24px 36px; box-sizing: border-box; background: #13201B; color: #F6F5F0">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#C8E66B"></rect><path d="M10 22c0-7 5-11 14-11-1 8-5 12-12 12" fill="none" stroke="#13201B" stroke-width="2.4" stroke-linecap="round"></path><path d="M10 25c2-4 5-7 9-9" fill="none" stroke="#13201B" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-weight: 800; font-size: 18px">Nutrisign</span>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center">
+<svg width="240" height="240" viewBox="0 0 240 240" aria-hidden="true">
+<g class="spin"><circle cx="120" cy="120" r="110" fill="none" stroke="#2C4A3E" stroke-width="1.5" stroke-dasharray="3 9"></circle></g>
+<circle cx="120" cy="120" r="84" fill="none" stroke="#24382F" stroke-width="18"></circle>
+<circle class="ring" cx="120" cy="120" r="44" fill="none" stroke="#C8E66B" stroke-width="14" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="70" transform="rotate(-90 120 120) scale(1.91) translate(-57.2 -57.2)"></circle>
+<circle cx="120" cy="120" r="56" fill="#1F5C46"></circle>
+<path d="M98 132c0-18 12-28 36-28-2 20-12 30-30 30" fill="none" stroke="#C8E66B" stroke-width="5" stroke-linecap="round"></path>
+<path d="M98 140c5-10 12-17 22-22" fill="none" stroke="#C8E66B" stroke-width="5" stroke-linecap="round"></path>
+</svg>
+</div>
+<h1 style="margin: 0 0 12px; font-size: 36px; line-height: 1.1; letter-spacing: -.025em; font-weight: 800">Nutrition that starts with you.</h1>
+<p style="margin: 0 0 28px; font-size: 16px; line-height: 1.5; color: #C9D3CD">Find your real nutrition gaps first. Then see the products that fit them, with the evidence shown.</p>
+<button class="btn" style="background: #C8E66B; color: #13201B" onClick="{{ go.otp }}">Get started</button>
+<button class="btn" style="background: transparent; color: #F6F5F0; margin-top: 8px" onClick="{{ go.otp }}">I already have an account</button>
+<p style="margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #A7B4AD; text-align: center">Nutrisign supports nutrition choices. It does not diagnose or treat any condition.</p>
+</div>
+</sc-if>
+
+<!-- U2 OTP -->
+<sc-if value="{{ s.otp }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; padding: 56px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<button aria-label="Back" onClick="{{ go.welcome }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div>
+<h1 style="margin: 0 0 8px; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Sign in</h1>
+<p style="margin: 0; font-size: 15px; color: #56635D; line-height: 1.5">We'll send a 6‑digit code to your mobile.</p>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700; color: #3C4A44">Mobile number
+<div style="display: flex; gap: 8px">
+<span style="display: flex; align-items: center; padding: 0 14px; height: 54px; border-radius: 14px; background: #fff; border: 1.5px solid #D9D7CE; font-size: 16px; font-weight: 600">+91</span>
+<input value="98765 43210" style="flex: 1; min-width: 0; height: 54px; border-radius: 14px; border: 1.5px solid #1F5C46; padding: 0 16px; font: inherit; font-size: 17px; font-weight: 600; background: #fff"></input>
+</div>
+</label>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #3C4A44">Code sent · resend in 0:24</span>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<div style="height: 56px; border-radius: 14px; background: #fff; border: 1.5px solid #D9D7CE; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">4</div>
+<div style="height: 56px; border-radius: 14px; background: #fff; border: 1.5px solid #D9D7CE; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">2</div>
+<div style="height: 56px; border-radius: 14px; background: #fff; border: 1.5px solid #D9D7CE; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">7</div>
+<div style="height: 56px; border-radius: 14px; background: #fff; border: 1.5px solid #D9D7CE; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">1</div>
+<div style="height: 56px; border-radius: 14px; background: #fff; border: 2px solid #1F5C46"></div>
+<div style="height: 56px; border-radius: 14px; background: #fff; border: 1.5px solid #D9D7CE"></div>
+</div>
+</div>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #3C4A44"><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #1F5C46; margin: 0; flex: none"></input>I confirm I am 18 or older. Nutrisign is for adults in this release.</label>
+<div style="flex: 1"></div>
+<button class="btn" onClick="{{ go.consent }}">Verify and continue</button>
+<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><a href="#" onClick="{{ demo.email }}">Use email instead</a><a href="#" onClick="{{ demo.help }}">Can't sign in?</a></div>
+</div>
+</sc-if>
+
+<!-- U3 CONSENT -->
+<sc-if value="{{ s.consent }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #1F5C46; text-transform: uppercase">Step 1 of 3</div>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800">Your data, your choices</h1>
+<p style="margin: 0 0 4px; font-size: 15px; color: #56635D; line-height: 1.5">Each permission is separate. Change any of them later in You › Privacy.</p>
+<div class="card" style="padding: 16px; display: flex; gap: 14px; align-items: center">
+<div style="flex: 1"><div style="font-weight: 700; font-size: 15px">Account and service</div><div style="font-size: 13px; color: #56635D; line-height: 1.45; margin-top: 2px">Needed to run your account. Terms v1.2</div></div>
+<span style="font-size: 12px; font-weight: 700; color: #1F5C46; background: #E6EFE9; padding: 6px 10px; border-radius: 99px">Required</span>
+</div>
+<div class="card" style="padding: 16px; display: flex; gap: 14px; align-items: center">
+<div style="flex: 1"><div style="font-weight: 700; font-size: 15px">Health data processing</div><div style="font-size: 13px; color: #56635D; line-height: 1.45; margin-top: 2px">Lets us use your health answers and lab values to find your gaps. Consent v1.0</div></div>
+<button class="{{ sw.health }}" onClick="{{ tog.health }}" aria-label="Health data processing"><span></span></button>
+</div>
+<div class="card" style="padding: 16px; display: flex; gap: 14px; align-items: center">
+<div style="flex: 1"><div style="font-weight: 700; font-size: 15px">Product analytics</div><div style="font-size: 13px; color: #56635D; line-height: 1.45; margin-top: 2px">Anonymous usage to improve the app. Never your health data.</div></div>
+<button class="{{ sw.analytics }}" onClick="{{ tog.analytics }}" aria-label="Product analytics"><span></span></button>
+</div>
+<div class="card" style="padding: 16px; display: flex; gap: 14px; align-items: center">
+<div style="flex: 1"><div style="font-weight: 700; font-size: 15px">Offers and news</div><div style="font-size: 13px; color: #56635D; line-height: 1.45; margin-top: 2px">Marketing by SMS or email. Off unless you switch it on.</div></div>
+<button class="{{ sw.marketing }}" onClick="{{ tog.marketing }}" aria-label="Offers and news"><span></span></button>
+</div>
+<div style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #E6EFE9; font-size: 13px; line-height: 1.5; color: #1E3D31">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+<span>Brands never see your health profile. If you ever want a brand to contact you, we'll show exactly what is shared and ask first.</span>
+</div>
+<sc-if value="{{ healthOff }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #7A4A0B; line-height: 1.45">Without health data you can still browse the catalogue, but matches won't be personalised.</p></sc-if>
+<div style="flex: 1; min-height: 8px"></div>
+<button class="btn" onClick="{{ go.profile }}">Agree and continue</button>
+</div>
+</sc-if>
+
+<!-- U4 PROFILE -->
+<sc-if value="{{ s.profile }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #1F5C46; text-transform: uppercase">Step 2 of 3</div>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800">About you</h1>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3C4A44">Date of birth<input value="14 / 03 / 1971" style="height: 50px; border-radius: 14px; border: 1.5px solid #D9D7CE; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 600; background: #fff; min-width: 0"></input></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3C4A44">Weight<input value="68 kg" style="height: 50px; border-radius: 14px; border: 1.5px solid #D9D7CE; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 600; background: #fff; min-width: 0"></input></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #3C4A44">Sex, used only for nutrient targets</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ sexOpts }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3C4A44">Where you live<input value="Bengaluru, Karnataka · India" style="height: 50px; border-radius: 14px; border: 1.5px solid #D9D7CE; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 600; background: #fff"></input></label>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #3C4A44">How you eat</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ dietOpts }}" as="c" hint-placeholder-count="5"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #3C4A44">Your goals (pick any)</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ goalOpts }}" as="c" hint-placeholder-count="5"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div></div>
+<div style="flex: 1; min-height: 8px"></div>
+<button class="btn" onClick="{{ go.assess }}">Continue</button>
+</div>
+</sc-if>
+
+<!-- U5 ASSESSMENT -->
+<sc-if value="{{ s.assess }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Back" onClick="{{ stepBack }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ segs }}" as="g" hint-placeholder-count="4"><div style="height: 6px; border-radius: 99px; background: {{ g.bg }}; transition: background .4s"></div></sc-for></div>
+<span style="font-size: 13px; font-weight: 700; color: #56635D">{{ stepNo }}/4</span>
+</div>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #1F5C46; text-transform: uppercase">{{ stepLabel }}</div>
+
+<sc-if value="{{ a0 }}" hint-placeholder-val="{{ true }}"><div class="scr" style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800">Has a doctor diagnosed any of these?</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ condOpts }}" as="c" hint-placeholder-count="6"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<div style="font-size: 15px; font-weight: 700; margin-top: 6px">Known food allergies</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ allergyOpts }}" as="c" hint-placeholder-count="5"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+</div></sc-if>
+
+<sc-if value="{{ a1 }}" hint-placeholder-val="{{ false }}"><div class="scr" style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800">Do you take any regular medicines or supplements?</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ medOpts }}" as="c" hint-placeholder-count="6"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<div style="display: flex; gap: 10px; padding: 14px; border-radius: 16px; background: #fff; border: 1px solid #E7E5DD; font-size: 13px; line-height: 1.5; color: #3C4A44"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C46" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span><strong>Why we ask:</strong> some nutrients interact with medicines. We use this only to keep matches safe.</span></div>
+<sc-if value="{{ caution }}" hint-placeholder-val="{{ false }}"><div class="scr" style="padding: 14px; border-radius: 16px; background: #FCF0DC; color: #6B4108; font-size: 13px; line-height: 1.5"><strong>Noted.</strong> We'll hide products that may interact with blood thinners and suggest a professional review.</div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{ a2 }}" hint-placeholder-val="{{ false }}"><div class="scr" style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800">How active is a typical week?</h1>
+<div style="font-size: 14px; font-weight: 700">Days with 30+ minutes of movement</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ actOpts }}" as="c" hint-placeholder-count="4"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<div style="font-size: 14px; font-weight: 700">Strength or resistance training</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ strOpts }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<div style="font-size: 14px; font-weight: 700">Average sleep</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ sleepOpts }}" as="c" hint-placeholder-count="4"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+</div></sc-if>
+
+<sc-if value="{{ a3 }}" hint-placeholder-val="{{ false }}"><div class="scr" style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800">What does a usual day of eating look like?</h1>
+<div style="font-size: 14px; font-weight: 700">Protein foods you eat most days</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ protOpts }}" as="c" hint-placeholder-count="6"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<div style="font-size: 14px; font-weight: 700">Servings of vegetables and fruit</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ vegOpts }}" as="c" hint-placeholder-count="4"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<div class="card" style="padding: 16px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; color: #56635D">Estimated protein today</span><strong style="font-size: 20px">≈ 45 g</strong></div>
+</div></sc-if>
+
+<div style="flex: 1; min-height: 8px"></div>
+<button class="btn" onClick="{{ stepNext }}">{{ nextLabel }}</button>
+<sc-if value="{{ a3 }}" hint-placeholder-val="{{ false }}"><button class="btn alt" onClick="{{ go.lab }}">Add lab results first</button></sc-if>
+</div>
+</sc-if>
+
+<!-- U6 LAB -->
+<sc-if value="{{ s.lab }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Back" onClick="{{ go.gaps }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<h1 style="margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 800">Lab results</h1>
+</div>
+<p style="margin: 0; font-size: 14px; color: #56635D; line-height: 1.5">Optional. Add only the markers you have. Values stay yours and are never shared with brands.</p>
+<sc-for list="{{ labs }}" as="l" hint-placeholder-count="3">
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-size: 15px">{{ l.name }}</strong><span style="font-size: 20px; font-weight: 800">{{ l.value }} <span style="font-size: 13px; font-weight: 600; color: #56635D">{{ l.unit }}</span></span></div>
+<div style="height: 8px; border-radius: 99px; background: #EFEDE6; position: relative"><div class="bar" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ l.pct }}; border-radius: 99px; background: {{ l.color }}"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #56635D"><span>Ref {{ l.ref }} · {{ l.date }}</span><span style="font-weight: 700; color: #1E4C78; background: #E3EEF8; padding: 3px 8px; border-radius: 99px">{{ l.source }}</span></div>
+</div>
+</sc-for>
+<button class="btn alt" onClick="{{ demo.marker }}">+ Add a marker</button>
+<div style="border: 1.5px dashed #BFC9C3; border-radius: 18px; padding: 18px; display: flex; gap: 12px; align-items: center; background: #fff">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F5C46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>
+<div style="font-size: 13px; line-height: 1.45; color: #3C4A44"><strong style="font-size: 14px; color: #13201B">Upload a report (PDF or photo)</strong><br>Stored securely for reference. We don't read it automatically; you confirm each value.</div>
+</div>
+<button class="btn" onClick="{{ go.gaps }}">Save and update my gaps</button>
+</div>
+</sc-if>
+
+<!-- U7 GAPS (Today) -->
+<sc-if value="{{ s.gaps }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 110px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div><div style="font-size: 14px; color: #56635D; font-weight: 600">Tuesday, 15 Dec</div><h1 style="margin: 2px 0 0; font-size: 26px; letter-spacing: -.02em; font-weight: 800">Your nutrition gaps</h1></div>
+<div style="display: flex; gap: 8px"><button aria-label="Cart" onClick="{{ go.cart }}" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.5"></circle><circle cx="17" cy="19.5" r="1.5"></circle></svg><sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; border-radius: 99px; background: #C8E66B; color: #13201B; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ cartCount }}</span></sc-if></button><button aria-label="Notifications" onClick="{{ demo.notif }}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"></path></svg></button></div>
+</div>
+<div style="background: #1F5C46; color: #fff; border-radius: 24px; padding: 20px; display: flex; gap: 18px; align-items: center">
+<svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true" style="flex: none"><circle cx="52" cy="52" r="44" fill="none" stroke="#2E7259" stroke-width="10"></circle><circle class="ring" cx="52" cy="52" r="44" fill="none" stroke="#C8E66B" stroke-width="10" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="88" transform="rotate(-90 52 52)"></circle><text x="52" y="50" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans, sans-serif">68%</text><text x="52" y="68" text-anchor="middle" font-size="10" font-weight="600" fill="#CFE3D8" font-family="Plus Jakarta Sans, sans-serif">data complete</text></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 18px; line-height: 1.25">3 priorities found, 1 needs more data</strong><span style="font-size: 13px; line-height: 1.45; color: #D4E6DC">Confidence: moderate. Adding a B12 result would sharpen this.</span></div>
+</div>
+<sc-if value="{{ caution }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ go.review }}" style="text-align: left; border: 0; display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: #FCF0DC; color: #6B4108"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A5B0B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg><span style="font-size: 13px; line-height: 1.45"><strong>Professional review suggested.</strong> Because of your blood thinner, some matches are paused. See why ›</span></button>
+</sc-if>
+<sc-for list="{{ needs }}" as="n" hint-placeholder-count="4">
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><strong style="font-size: 16px">{{ n.title }}</strong><span style="font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; background: {{ n.pbg }}; color: {{ n.pfg }}">{{ n.priority }}</span></div>
+<div style="font-size: 13px; line-height: 1.5; color: #3C4A44">{{ n.text }}</div>
+<sc-if value="{{ n.hasBar }}" hint-placeholder-val="{{ true }}"><div style="height: 8px; border-radius: 99px; background: #EFEDE6; position: relative"><div class="bar" style="position: absolute; inset: 0 auto 0 0; width: {{ n.pct }}; border-radius: 99px; background: #1F5C46"></div></div></sc-if>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: {{ n.sbg }}; color: {{ n.sfg }}">{{ n.source }}</span><span style="font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: #F1EFE8; color: #3C4A44">{{ n.meta }}</span></div>
+</div>
+</sc-for>
+<div style="border-radius: 20px; padding: 16px; background: #EEF5DA; display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5A12" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M5 19c0-9 6-14 15-14-1 10-6 14-14 14"></path><path d="M5 21c3-5 6-8 10-10"></path></svg><span style="font-size: 13px; line-height: 1.5; color: #2D420C"><strong>Food first:</strong> a bowl of dal and a cup of curd at lunch adds about 14 g protein and 5 g fibre.</span></div>
+<button class="btn" onClick="{{ ctaGo }}">{{ ctaLabel }}</button>
+<button class="btn alt" onClick="{{ go.lab }}">Add lab results</button>
+</div>
+</sc-if>
+
+<!-- U8 MATCHES -->
+<sc-if value="{{ s.matches }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start"><div><h1 style="margin: 0; font-size: 26px; letter-spacing: -.02em; font-weight: 800">Matches for you</h1><div style="font-size: 13px; color: #56635D; margin-top: 4px">Eligible in India · safety checked · ranked by fit, never by payment</div></div><button aria-label="Cart" onClick="{{ go.cart }}" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.5"></circle><circle cx="17" cy="19.5" r="1.5"></circle></svg><sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; border-radius: 99px; background: #C8E66B; color: #13201B; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ cartCount }}</span></sc-if></button></div>
+<div style="display: flex; gap: 8px; align-items: center; height: 48px; padding: 0 14px; border-radius: 14px; background: #fff; border: 1.5px solid #E0DED5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56635D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="font-size: 15px; color: #56635D">Search products or ingredients</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ needChips }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<sc-if value="{{ caution }}" hint-placeholder-val="{{ false }}">
+<div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 10px; background: #FCF0DC; border-color: #F1DDB8"><strong style="font-size: 16px; color: #5A3606">Some matches are paused</strong><span style="font-size: 13px; line-height: 1.5; color: #6B4108">4 products containing vitamin K, fish oil or turmeric are hidden because you take a blood thinner. Protein products below are unaffected.</span><button class="btn alt" style="min-height: 44px; font-size: 14px" onClick="{{ go.review }}">Why, and what next</button></div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #56635D; font-weight: 600"><span>{{ matchCount }}</span><span>Sort: Best fit</span></div>
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="3">
+<div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 14px">
+<button onClick="{{ p.open }}" aria-label="Open product" style="width: 84px; height: 96px; border-radius: 16px; border: 0; background: {{ p.tint }}; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; flex: none"><div style="width: 46px; height: 62px; border-radius: 10px 10px 8px 8px; background: {{ p.tub }}; box-shadow: inset 0 10px 0 rgba(255,255,255,.25)"></div></button>
+<button onClick="{{ p.open }}" style="flex: 1; min-width: 0; text-align: left; border: 0; background: none; padding: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 700; color: #56635D">{{ p.brand }}</span>
+<strong style="font-size: 15px; line-height: 1.3">{{ p.name }}</strong>
+<span style="font-size: 13px; color: #3C4A44">{{ p.amount }} · {{ p.price }}</span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: #E6EFE9; color: #1F5C46">Fit {{ p.fit }}</span><span style="font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: #E3EEF8; color: #1E4C78">Evidence {{ p.grade }}</span></span>
+</button>
+</div>
+<div style="font-size: 12px; line-height: 1.5; color: #3C4A44; padding: 10px 12px; border-radius: 12px; background: #F6F5F0">{{ p.reason }}</div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #1F5C46; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F5C46" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{ p.verif }}</span>
+<button class="{{ p.cmpCls }}" onClick="{{ p.cmp }}" style="min-height: 36px; padding: 6px 12px; font-size: 13px">{{ p.cmpLabel }}</button></div>
+</div>
+</sc-for>
+<div style="border: 1.5px dashed #CFCCC2; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #56635D">Sponsored · not part of your ranking</span>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 700">Kaya Soy Protein Isolate</span><span style="font-size: 12px; font-weight: 700; color: #56635D">Fit 71</span></div>
+</div>
+</div>
+<sc-if value="{{ showCompare }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" style="position: absolute; left: 16px; right: 16px; bottom: 96px; padding: 10px 10px 10px 18px; border-radius: 20px; background: #13201B; color: #fff; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 12px 30px rgba(19,32,27,.3)"><span style="font-size: 14px; font-weight: 700">2 selected</span><button onClick="{{ go.compare }}" style="border: 0; border-radius: 14px; background: #C8E66B; color: #13201B; font-weight: 800; font-size: 14px; padding: 12px 18px; min-height: 44px">Compare</button></div>
+</sc-if>
+</sc-if>
+
+<!-- U9 PRODUCT -->
+<sc-if value="{{ s.product }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 0 0 120px; box-sizing: border-box">
+<div style="height: 280px; background: {{ cur.tint }}; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 30px; box-sizing: border-box">
+<button aria-label="Back" onClick="{{ go.matches }}" style="position: absolute; top: 52px; left: 20px; width: 44px; height: 44px; border-radius: 14px; border: 0; background: rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="position: absolute; top: 52px; right: 72px"><button aria-label="Cart" onClick="{{ go.cart }}" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.5"></circle><circle cx="17" cy="19.5" r="1.5"></circle></svg><sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; border-radius: 99px; background: #C8E66B; color: #13201B; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ cartCount }}</span></sc-if></button></div>
+<button aria-label="Share product link" onClick="{{ shareLink }}" style="position: absolute; top: 52px; right: 20px; width: 44px; height: 44px; border-radius: 14px; border: 0; background: rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"></path></svg></button>
+<div class="scr" style="width: 120px; height: 160px; border-radius: 24px 24px 18px 18px; background: {{ cur.tub }}; box-shadow: inset 0 26px 0 rgba(255,255,255,.25), 0 24px 40px rgba(0,0,0,.18)"></div>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div><span style="font-size: 13px; font-weight: 700; color: #56635D">{{ cur.brand }}</span><h1 style="margin: 2px 0 6px; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800">{{ cur.name }}</h1>
+<span style="font-size: 12px; font-weight: 700; color: #1F5C46; background: #E6EFE9; padding: 5px 10px; border-radius: 99px">Approved for India · checked 12 Dec 2026</span>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 12px"><span style="font-size: 26px; font-weight: 800">{{ cur.mrpText }}</span><span style="font-size: 13px; color: #56635D">{{ cur.pack }} · incl. GST · free delivery over ₹999</span></div></div>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-size: 16px">Why this matches you</strong>
+<sc-for list="{{ reasons }}" as="r" hint-placeholder-count="4"><div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5C46" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span>{{ r }}</span></div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="card" style="padding: 14px"><div style="font-size: 12px; color: #56635D; font-weight: 600">Per serving</div><div style="font-size: 20px; font-weight: 800; margin-top: 2px">{{ cur.amount }}</div><div style="font-size: 12px; color: #56635D; margin-top: 2px">1 scoop, once daily. Max 2.</div></div>
+<div class="card" style="padding: 14px"><div style="font-size: 12px; color: #56635D; font-weight: 600">Evidence</div><div style="font-size: 20px; font-weight: 800; margin-top: 2px">Grade {{ cur.grade }}</div><div style="font-size: 12px; color: #56635D; margin-top: 2px">Ingredient level, adults</div></div>
+</div>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 15px">What was checked</strong><span style="font-size: 13px; line-height: 1.5; color: #3C4A44">{{ cur.verif }}: certificate of analysis (batch 24‑117, valid to Mar 2027), FSSAI licence, label v3. Reviewed by Nutrisign catalogue team, 12 Dec 2026. The finished product itself has not been studied.</span></div>
+<div class="card" style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 13px; line-height: 1.45; color: #3C4A44">Questions first? Ask the brand, or see other authorised sellers.</span><span style="display: flex; gap: 6px; flex: none"><button class="chip" style="min-height: 36px; padding: 6px 12px; font-size: 13px" onClick="{{ open.lead }}">Enquire</button><button class="chip" style="min-height: 36px; padding: 6px 12px; font-size: 13px" onClick="{{ open.seller }}">Sellers</button></span></div>
+<div style="border-radius: 18px; padding: 14px 16px; background: #FCF0DC; color: #6B4108; font-size: 13px; line-height: 1.5"><strong>Cautions:</strong> contains {{ cur.allergen }}. Not assessed for kidney conditions. Price last checked 2 hours ago.</div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px 30px; background: linear-gradient(rgba(246,245,240,0), #F6F5F0 30%); display: flex; gap: 10px">
+<button class="btn alt" style="flex: 1" onClick="{{ addToCart }}">Add to cart</button>
+<button class="btn" style="flex: 1.2; background: #1F5C46" onClick="{{ buyNow }}">Buy now</button>
+</div>
+</sc-if>
+
+<!-- U10 COMPARE -->
+<sc-if value="{{ s.compare }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Back" onClick="{{ go.matches }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<h1 style="margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 800">Compare</h1>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="height: 74px; border-radius: 12px; background: #E4EDDC; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px"><div style="width: 36px; height: 50px; border-radius: 8px; background: #1F5C46"></div></div><strong style="font-size: 13px; line-height: 1.3">Greenfold Plant Protein Blend</strong></div>
+<div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="height: 74px; border-radius: 12px; background: #E3EEF8; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px"><div style="width: 36px; height: 50px; border-radius: 8px; background: #1E4C78"></div></div><strong style="font-size: 13px; line-height: 1.3">Northpeak Whey Isolate Classic</strong></div>
+</div>
+<div class="card" style="overflow: hidden">
+<sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="7">
+<div style="padding: 12px 14px; border-bottom: 1px solid #EFEDE6">
+<div style="font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #56635D; margin-bottom: 6px">{{ r.k }}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px; font-weight: 600"><span>{{ r.a }}</span><span>{{ r.b }}</span></div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #56635D">Prices and stock from authorised sellers, checked today. Both match your protein need; neither conflicts with your answers.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button class="btn alt" onClick="{{ p0.open }}">View</button>
+<button class="btn alt" onClick="{{ p1.open }}">View</button>
+</div>
+</div>
+</sc-if>
+
+<!-- U13 REVIEW -->
+<sc-if value="{{ s.review }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; background: #FBF4E8">
+<button aria-label="Back" onClick="{{ go.gaps }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #EAD9BA; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="width: 64px; height: 64px; border-radius: 20px; background: #F6DFB4; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A520A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5a4 4 0 008 0V3"></path><path d="M12 12v3a5 5 0 0010 0v-2"></path><circle cx="22" cy="11" r="0.5"></circle></svg></div>
+<h1 style="margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800">Let's get a professional view first</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A3A1E">You told us you take a blood thinner. Some supplement ingredients, such as vitamin K, fish oil, high‑dose vitamin E and turmeric, can change how it works.</p>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px; border-color: #EAD9BA">
+<strong style="font-size: 15px">What we changed</strong>
+<div style="font-size: 13px; line-height: 1.5; color: #3C4A44">4 products with those ingredients are hidden from your matches. Protein and fibre products without them are still shown. Food‑first guidance is unchanged.</div>
+</div>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px; border-color: #EAD9BA">
+<strong style="font-size: 15px">What you can do</strong>
+<div style="font-size: 13px; line-height: 1.5; color: #3C4A44">Ask a Nutrisign dietitian to review your answers, or share a summary with your own doctor before starting any supplement.</div>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #6B5A3A">This is not medical advice and not a diagnosis. Don't stop or change a medicine without your doctor.</p>
+<div style="flex: 1"></div>
+<button class="btn" onClick="{{ reqReview }}">Request a dietitian review</button>
+<button class="btn alt" onClick="{{ shareSummary }}">Share summary with my doctor</button>
+</div>
+</sc-if>
+
+<!-- U14 PROGRESS -->
+<sc-if value="{{ s.progress }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 110px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 26px; letter-spacing: -.02em; font-weight: 800">Progress</h1>
+<div style="display: flex; gap: 8px"><sc-for list="{{ ranges }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-size: 15px">Daily protein</strong><span style="font-size: 22px; font-weight: 800">58 g <span style="font-size: 13px; color: #1F5C46">+13 g</span></span></div>
+<svg width="100%" height="120" viewBox="0 0 320 120" preserveAspectRatio="none" role="img" aria-label="Protein rose from 45 to 58 grams over 8 weeks; target band 62 to 70 grams">
+<rect x="0" y="8" width="320" height="22" fill="#EEF5DA"></rect>
+<text x="6" y="23" font-size="10" fill="#3E5A12" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">target 62–70 g</text>
+<path d="M0 92 L45 88 L90 90 L135 78 L180 70 L225 66 L270 58 L320 54" fill="none" stroke="#1F5C46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="400" stroke-dashoffset="0" class="ring"></path>
+<circle cx="320" cy="54" r="5" fill="#1F5C46"></circle>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #56635D; font-weight: 600"><span>Wk 1</span><span>Wk 4</span><span>Wk 8</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="card" style="padding: 14px"><div style="font-size: 12px; color: #56635D; font-weight: 600">Weight</div><div style="font-size: 22px; font-weight: 800; margin-top: 2px">67.2 kg</div><div style="font-size: 12px; color: #56635D">−0.8 kg in 8 wks</div></div>
+<div class="card" style="padding: 14px"><div style="font-size: 12px; color: #56635D; font-weight: 600">Plan followed</div><div style="font-size: 22px; font-weight: 800; margin-top: 2px">5 of 7</div><div style="font-size: 12px; color: #56635D">days this week</div></div>
+</div>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-size: 15px">How is it going?</strong>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ feel }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #56635D">Changes here show what you logged. They don't prove that any product caused them.</p>
+<div style="border-radius: 20px; padding: 16px; background: #13201B; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 14px; line-height: 1.45"><strong>Reassessment due in 3 weeks</strong><br><span style="color: #B9C6BF">Update your answers to refresh your gaps.</span></span><button onClick="{{ go.assess }}" style="border: 0; border-radius: 12px; background: #C8E66B; color: #13201B; font-weight: 800; padding: 10px 14px; min-height: 44px; flex: none">Start</button></div>
+</div>
+</sc-if>
+
+<!-- U15 ME -->
+<sc-if value="{{ s.me }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 110px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 14px; align-items: center"><div style="width: 56px; height: 56px; border-radius: 50%; background: #1F5C46; color: #C8E66B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px">AR</div><div><h1 style="margin: 0; font-size: 22px; font-weight: 800">Ananya R.</h1><div style="font-size: 13px; color: #56635D">+91 98765 43210 · India</div></div></div>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #56635D; margin-top: 6px">Permissions</div>
+<div class="card" style="padding: 4px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #EFEDE6"><span style="font-size: 14px; font-weight: 600">Health data processing</span><button class="{{ sw.health }}" onClick="{{ tog.health }}" aria-label="Health data processing"><span></span></button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #EFEDE6"><span style="font-size: 14px; font-weight: 600">Product analytics</span><button class="{{ sw.analytics }}" onClick="{{ tog.analytics }}" aria-label="Product analytics"><span></span></button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #EFEDE6"><span style="font-size: 14px; font-weight: 600">Offers and news</span><button class="{{ sw.marketing }}" onClick="{{ tog.marketing }}" aria-label="Offers and news"><span></span></button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0"><span style="font-size: 14px; font-weight: 600">Reminders and service messages</span><button class="{{ sw.reminders }}" onClick="{{ tog.reminders }}" aria-label="Reminders"><span></span></button></div>
+</div>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #56635D; margin-top: 6px">Brands you've contacted</div>
+<div class="card" style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 600">Greenfold · enquiry</span><span style="font-size: 12px; font-weight: 700; color: #1F5C46; background: #E6EFE9; padding: 4px 9px; border-radius: 99px">{{ leadStatus }}</span></div>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #56635D; margin-top: 6px">Your data</div>
+<div class="card" style="padding: 4px 16px">
+<a href="#" onClick="{{ demo.download }}" style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #EFEDE6; color: #13201B; text-decoration: none; font-size: 14px; font-weight: 600">Download a copy of my data<span aria-hidden="true">›</span></a>
+<a href="#" onClick="{{ go.profile }}" style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #EFEDE6; color: #13201B; text-decoration: none; font-size: 14px; font-weight: 600">Correct my information<span aria-hidden="true">›</span></a>
+<a href="#" onClick="{{ demo.grievance }}" style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #EFEDE6; color: #13201B; text-decoration: none; font-size: 14px; font-weight: 600">Raise a concern with the grievance officer<span aria-hidden="true">›</span></a>
+<a href="#" onClick="{{ demo.del }}" style="display: flex; justify-content: space-between; padding: 14px 0; color: #A23A1A; text-decoration: none; font-size: 14px; font-weight: 700">Delete my account<span aria-hidden="true">›</span></a>
+</div>
+</div>
+</sc-if>
+
+
+<!-- C1 CART -->
+<sc-if value="{{ s.cart }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><button aria-label="Back" onClick="{{ go.matches }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><h1 style="margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 800; flex: 1">Your cart</h1></div>
+<sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 28px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center"><strong style="font-size: 17px">Your cart is empty</strong><span style="font-size: 14px; color: #56635D">Browse products matched to your gaps.</span><button class="btn" style="align-self: stretch" onClick="{{ go.matches }}">See my matches</button></div></sc-if>
+<sc-for list="{{ cartItems }}" as="c" hint-placeholder-count="2">
+<div class="card" style="padding: 14px; display: flex; gap: 14px; align-items: center">
+<div style="width: 64px; height: 72px; border-radius: 14px; background: {{ c.tint }}; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; box-sizing: border-box; flex: none"><div style="width: 32px; height: 44px; border-radius: 7px; background: {{ c.tub }}"></div></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #56635D">{{ c.brand }} · {{ c.pack }}</span><strong style="font-size: 14px; line-height: 1.3">{{ c.name }}</strong>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px"><span style="font-size: 15px; font-weight: 800">{{ c.lineText }}</span>
+<div style="display: flex; align-items: center; gap: 4px; border: 1.5px solid #D9D7CE; border-radius: 12px"><button aria-label="Decrease quantity" onClick="{{ c.dec }}" style="width: 36px; height: 36px; border: 0; background: none; font-size: 18px; font-weight: 700">−</button><span style="min-width: 18px; text-align: center; font-weight: 800">{{ c.qty }}</span><button aria-label="Increase quantity" onClick="{{ c.inc }}" style="width: 36px; height: 36px; border: 0; background: none; font-size: 18px; font-weight: 700">+</button></div></div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #EEF5DA; font-size: 13px; color: #2D420C; line-height: 1.45">Every item here passed your safety check. We re‑check when you pay in case your answers changed.</div>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span style="color: #56635D">Items ({{ cartCount }})</span><span>{{ totals.sub }}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #56635D">Delivery</span><span>{{ totals.ship }}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #56635D">GST (included)</span><span>{{ totals.gst }}</span></div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #EFEDE6; padding-top: 10px; font-weight: 800; font-size: 17px"><span>Total</span><span>{{ totals.total }}</span></div>
+</div>
+<div style="flex: 1; min-height: 8px"></div>
+<button class="btn" onClick="{{ go.checkout }}">Proceed to checkout</button>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- C2 CHECKOUT -->
+<sc-if value="{{ s.checkout }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><button aria-label="Back" onClick="{{ go.cart }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><h1 style="margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 800; flex: 1">Checkout</h1></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><div style="height: 6px; border-radius: 99px; background: #1F5C46"></div><div style="height: 6px; border-radius: 99px; background: #DEDCD3"></div><div style="height: 6px; border-radius: 99px; background: #DEDCD3"></div></div>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #1F5C46; text-transform: uppercase">Delivery</div>
+<div class="card" style="padding: 16px; display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5C46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><div style="flex: 1; font-size: 14px; line-height: 1.5"><strong>Ananya R. · Home</strong><br><span style="color: #3C4A44">Flat 4B, Lakeview Apartments, 12th Main, Indiranagar, Bengaluru 560038</span><br><span style="color: #3C4A44">+91 98765 43210</span></div><button class="chip" onClick="{{ demo.address }}" style="min-height: 34px; padding: 4px 12px; font-size: 13px">Change</button></div>
+<div class="card" style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span><strong>Standard delivery</strong><br><span style="color: #56635D; font-size: 13px">Arrives Thu, 18 Dec</span></span><span style="font-weight: 800; color: #1F5C46">{{ totals.ship }}</span></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3C4A44">GSTIN for business invoice (optional)<input placeholder="22AAAAA0000A1Z5" style="height: 48px; border-radius: 14px; border: 1.5px solid #D9D7CE; padding: 0 14px; font: inherit; font-size: 15px; background: #fff"></input></label>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #1F5C46; text-transform: uppercase">Order summary</div>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span style="color: #56635D">Items ({{ cartCount }})</span><span>{{ totals.sub }}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #56635D">Delivery</span><span>{{ totals.ship }}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #56635D">GST (included)</span><span>{{ totals.gst }}</span></div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #EFEDE6; padding-top: 10px; font-weight: 800; font-size: 17px"><span>Total</span><span>{{ totals.total }}</span></div>
+</div>
+<div style="flex: 1; min-height: 8px"></div>
+<button class="btn" onClick="{{ go.pay }}">Continue to payment</button>
+</div>
+</sc-if>
+
+<!-- C3 PAYMENT -->
+<sc-if value="{{ s.pay }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><button aria-label="Back" onClick="{{ go.checkout }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><h1 style="margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 800; flex: 1">Payment</h1></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><div style="height: 6px; border-radius: 99px; background: #1F5C46"></div><div style="height: 6px; border-radius: 99px; background: #1F5C46"></div><div style="height: 6px; border-radius: 99px; background: #DEDCD3"></div></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; color: #56635D; font-weight: 600">Amount to pay</span><span style="font-size: 26px; font-weight: 800">{{ totals.total }}</span></div>
+<sc-for list="{{ payMethods }}" as="m" hint-placeholder-count="4">
+<div class="card" style="border: {{ m.border }}; overflow: hidden; transition: border-color .2s">
+<button onClick="{{ m.pick }}" style="width: 100%; border: 0; background: none; padding: 16px; display: flex; gap: 12px; align-items: center; text-align: left">
+<span style="width: 22px; height: 22px; border-radius: 50%; border: 2px solid {{ m.ring }}; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{ m.dot }}"></span></span>
+<span style="flex: 1"><strong style="font-size: 15px">{{ m.label }}</strong><br><span style="font-size: 12px; color: #56635D">{{ m.sub }}</span></span>
+<span style="font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 8px; background: #F1EFE8; color: #3C4A44">{{ m.tag }}</span>
+</button>
+</div>
+</sc-for>
+<sc-if value="{{ pm.upi }}" hint-placeholder-val="{{ true }}"><div class="card scr" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 700; color: #3C4A44">Pay with a UPI app</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><button class="chip on" onClick="{{ payNow }}">Google Pay</button><button class="chip" onClick="{{ payNow }}">PhonePe</button><button class="chip" onClick="{{ payNow }}">Paytm</button></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3C4A44">Or enter UPI ID<input value="ananya@okhdfcbank" style="height: 48px; border-radius: 14px; border: 1.5px solid #D9D7CE; padding: 0 14px; font: inherit; font-size: 15px; background: #fff"></input></label>
+</div></sc-if>
+<sc-if value="{{ pm.card }}" hint-placeholder-val="{{ false }}"><div class="card scr" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3C4A44">Card number<input value="4111 1111 1111 1111" style="height: 48px; border-radius: 14px; border: 1.5px solid #D9D7CE; padding: 0 14px; font: inherit; font-size: 15px; background: #fff"></input></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3C4A44">Expiry<input value="08 / 29" style="height: 48px; border-radius: 14px; border: 1.5px solid #D9D7CE; padding: 0 14px; font: inherit; font-size: 15px; background: #fff; min-width: 0"></input></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3C4A44">CVV<input value="•••" style="height: 48px; border-radius: 14px; border: 1.5px solid #D9D7CE; padding: 0 14px; font: inherit; font-size: 15px; background: #fff; min-width: 0"></input></label></div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; color: #3C4A44"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #1F5C46; margin: 0"></input><span>Save card securely (tokenised as per RBI rules)</span></label>
+</div></sc-if>
+<sc-if value="{{ pm.nb }}" hint-placeholder-val="{{ false }}"><div class="card scr" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 700; color: #3C4A44">Choose your bank</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ banks }}" as="b" hint-placeholder-count="6"><button class="{{ b.cls }}" onClick="{{ b.pick }}">{{ b.label }}</button></sc-for></div>
+<span style="font-size: 12px; color: #56635D">You'll sign in on your bank's secure page and return here.</span>
+</div></sc-if>
+<div style="display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 12px; color: #56635D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#56635D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>Secured by Razorpay · we never store your card or UPI PIN</div>
+<div style="flex: 1; min-height: 4px"></div>
+<button class="btn" style="background: #1F5C46" onClick="{{ payNow }}">{{ payLabel }}</button>
+<button onClick="{{ payFail }}" style="border: 0; background: none; font-size: 13px; font-weight: 600; color: #56635D; min-height: 36px">Demo: simulate a failed payment</button>
+</div>
+</sc-if>
+
+<!-- C4 PROCESSING -->
+<sc-if value="{{ s.paying }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center">
+<svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#E6EFE9" stroke-width="8"></circle><circle cx="42" cy="42" r="34" fill="none" stroke="#1F5C46" stroke-width="8" stroke-linecap="round" stroke-dasharray="60 160" class="spin2"></circle></svg>
+<strong style="font-size: 20px">Confirming your payment</strong>
+<span style="font-size: 14px; color: #56635D; line-height: 1.5">Approve the request in your UPI app.<br>Please don't close the app.</span>
+</div>
+</sc-if>
+
+<!-- C5 SUCCESS -->
+<sc-if value="{{ s.success }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center">
+<div class="pop" style="width: 96px; height: 96px; border-radius: 50%; background: #C8E66B; display: flex; align-items: center; justify-content: center"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em">Order placed</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3C4A44">{{ totals.total }} paid by {{ payName }}.<br>Order NS‑2612‑04817 arrives Thu, 18 Dec.</p>
+<div class="card" style="padding: 14px 16px; font-size: 13px; color: #3C4A44; line-height: 1.5; text-align: left; align-self: stretch">A receipt and GST invoice are on their way to your SMS and email. We'll remind you to log how you feel after two weeks.</div>
+</div>
+<button class="btn" onClick="{{ go.track }}">Track order</button>
+<button class="btn alt" onClick="{{ go.gaps }}">Back to home</button>
+</div>
+</sc-if>
+
+<!-- C6 FAILED -->
+<sc-if value="{{ s.failed }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center">
+<div class="pop" style="width: 96px; height: 96px; border-radius: 50%; background: #FCF0DC; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9A5B0B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17v.5"></path></svg></div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em">Payment didn't go through</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3C4A44">Your bank declined the request. No money was taken. If an amount was debited, it is refunded automatically within 5–7 working days.</p>
+<div class="card" style="padding: 14px 16px; font-size: 13px; color: #3C4A44; line-height: 1.5; text-align: left; align-self: stretch">Your cart is saved. Reference: pay_Qx81Lk2</div>
+</div>
+<button class="btn" onClick="{{ go.pay }}">Try again</button>
+<button class="btn alt" onClick="{{ tryOther }}">Choose another method</button>
+</div>
+</sc-if>
+
+<!-- C7 TRACK -->
+<sc-if value="{{ s.track }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><button aria-label="Back" onClick="{{ go.orders }}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><h1 style="margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 800; flex: 1">Track order</h1></div>
+<div style="background: #1F5C46; color: #fff; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #CFE3D8">NS‑2612‑04817 · Delhivery AWB 1490 2201 7731</span><strong style="font-size: 22px">Shipped</strong><span style="font-size: 14px; color: #D4E6DC">Arriving Thu, 18 Dec by 9 pm</span></div>
+<div class="card" style="padding: 18px; display: flex; flex-direction: column">
+<sc-for list="{{ trackSteps }}" as="t" hint-placeholder-count="5">
+<div style="display: flex; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; flex: none"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{ t.bg }}; border: 2px solid {{ t.ring }}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 800">{{ t.mark }}</span><span style="width: 2px; flex: 1; min-height: 26px; background: {{ t.line }}"></span></div>
+<div style="padding-bottom: 16px"><strong style="font-size: 14px; color: {{ t.color }}">{{ t.label }}</strong><div style="font-size: 12px; color: #56635D; margin-top: 2px">{{ t.when }}</div></div>
+</div>
+</sc-for>
+</div>
+<div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><strong>2 items · {{ totals.total }}</strong><span style="color: #56635D; font-size: 13px">Plant Protein Blend × 1 · Psyllium + Oat Fibre × 1</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><button class="btn alt" onClick="{{ demo.invoice }}" style="font-size: 14px">GST invoice</button><button class="btn alt" onClick="{{ demo.support }}" style="font-size: 14px">Get help</button></div>
+</div>
+</sc-if>
+
+<!-- C8 ORDERS -->
+<sc-if value="{{ s.orders }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 110px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 26px; letter-spacing: -.02em; font-weight: 800">Orders</h1><button aria-label="Cart" onClick="{{ go.cart }}" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E0DED5; background: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.5"></circle><circle cx="17" cy="19.5" r="1.5"></circle></svg><sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; border-radius: 99px; background: #C8E66B; color: #13201B; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ cartCount }}</span></sc-if></button></div>
+<button onClick="{{ go.track }}" class="card" style="padding: 16px; text-align: left; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; width: 100%"><strong style="font-size: 15px">NS‑2612‑04817</strong><span style="font-size: 12px; font-weight: 700; color: #1E4C78; background: #E3EEF8; padding: 4px 9px; border-radius: 99px">Shipped</span></span><span style="font-size: 13px; color: #3C4A44">Plant Protein Blend, Psyllium + Oat Fibre</span><span style="font-size: 12px; color: #56635D">15 Dec · arriving Thu, 18 Dec · track ›</span></button>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between"><strong style="font-size: 15px">NS‑2611‑03302</strong><span style="font-size: 12px; font-weight: 700; color: #1F5C46; background: #E6EFE9; padding: 4px 9px; border-radius: 99px">Delivered</span></span><span style="font-size: 13px; color: #3C4A44">Plant Protein Blend, Unflavoured</span><div style="display: flex; gap: 8px; margin-top: 4px"><button class="chip" style="min-height: 36px; padding: 6px 12px; font-size: 13px" onClick="{{ addToCart }}">Buy again</button><button class="chip" onClick="{{ go.progress }}" style="min-height: 36px; padding: 6px 12px; font-size: 13px">Rate tolerability</button></div></div>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between"><strong style="font-size: 15px">NS‑2610‑01174</strong><span style="font-size: 12px; font-weight: 700; color: #3C4A44; background: #F1EFE8; padding: 4px 9px; border-radius: 99px">Refunded</span></span><span style="font-size: 13px; color: #3C4A44">Whey Isolate Classic · returned sealed</span></div>
+</div>
+</sc-if>
+
+<!-- BOTTOM NAV -->
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 12px 22px; background: rgba(255,255,255,.94); border-top: 1px solid #E7E5DD; display: flex">
+<button class="{{ tabCls.gaps }}" onClick="{{ go.gaps }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg>Today</button>
+<button class="{{ tabCls.matches }}" onClick="{{ go.matches }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z"></path></svg>Discover</button>
+<button class="{{ tabCls.progress }}" onClick="{{ go.progress }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Progress</button>
+<button class="{{ tabCls.orders }}" onClick="{{ go.orders }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"></path></svg>Orders</button>
+<button class="{{ tabCls.me }}" onClick="{{ go.me }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>You</button>
+
+</nav>
+</sc-if>
+
+<!-- SHEET: SELLER HAND-OFF (U11) -->
+<sc-if value="{{ sh.seller }}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{ closeSheet }}" style="position: absolute; inset: 0; background: rgba(19,32,27,.45)"></div>
+<div class="sheet" style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 28px 28px 0 0; padding: 12px 22px 34px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 40px; height: 5px; border-radius: 99px; background: #D9D7CE; align-self: center"></div>
+<h2 style="margin: 4px 0 0; font-size: 22px; letter-spacing: -.02em; font-weight: 800">You're going to the seller</h2>
+<div style="display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 16px; background: #F6F5F0"><div style="width: 44px; height: 44px; border-radius: 12px; background: #1F5C46; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ cur.sellerInitial }}</div><div style="flex: 1"><strong style="font-size: 15px">{{ cur.seller }}</strong><div style="font-size: 12px; color: #56635D">Authorised seller for India · {{ cur.price }}</div></div></div>
+<div style="font-size: 13px; line-height: 1.55; color: #3C4A44">Nutrisign may earn a referral fee if you buy. It never changes your fit score or the order of your matches. Your health data is not passed to the seller.</div>
+<button class="btn" onClick="{{ toSeller }}">Continue to seller</button>
+<button class="btn alt" onClick="{{ closeSheet }}">Not now</button>
+</div>
+</sc-if>
+
+<!-- SHEET: CONTACT BRAND (U12) -->
+<sc-if value="{{ sh.lead }}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{ closeSheet }}" style="position: absolute; inset: 0; background: rgba(19,32,27,.45)"></div>
+<div class="sheet" style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 28px 28px 0 0; padding: 12px 22px 34px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 40px; height: 5px; border-radius: 99px; background: #D9D7CE; align-self: center"></div>
+<sc-if value="{{ leadForm }}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 4px 0 0; font-size: 22px; letter-spacing: -.02em; font-weight: 800">Ask {{ cur.brand }} to contact you</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="padding: 12px; border-radius: 14px; background: #E6EFE9; font-size: 13px; line-height: 1.6; color: #1E3D31"><strong>Shared</strong><br>First name<br>Mobile number<br>City<br>This product</div>
+<div style="padding: 12px; border-radius: 14px; background: #F6F5F0; font-size: 13px; line-height: 1.6; color: #3C4A44"><strong>Never shared</strong><br>Health answers<br>Medicines<br>Lab results<br>Your gaps</div>
+</div>
+<div style="font-size: 12px; color: #56635D; line-height: 1.5">Purpose: product enquiry. {{ cur.brand }} may contact you for 30 days. Withdraw any time in You › Brands.</div>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45; font-weight: 600"><input type="checkbox" checked="{{ leadOk }}" onChange="{{ toggleLeadOk }}" style="width: 22px; height: 22px; accent-color: #1F5C46; margin: 0; flex: none"></input><span>I agree to share these details with {{ cur.brand }}.</span></label>
+<button class="{{ leadBtnCls }}" onClick="{{ sendLead }}">Share and send</button>
+</sc-if>
+<sc-if value="{{ leadDone }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 10px 0">
+<div style="width: 64px; height: 64px; border-radius: 50%; background: #C8E66B; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#13201B" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h2 style="margin: 0; font-size: 22px; font-weight: 800">Request sent</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3C4A44">{{ cur.brand }} received your name, mobile and city. Track it in You › Brands you've contacted.</p>
+<button class="btn" style="align-self: stretch" onClick="{{ closeSheet }}">Done</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- TOAST -->
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div class="sheet" style="position: absolute; left: 20px; right: 20px; top: 52px; padding: 14px 16px; border-radius: 16px; background: #13201B; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25)">{{ toast }}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["welcome","otp","consent","profile","assess","lab","gaps","matches","product","compare","review","progress","me","cart","checkout","pay","paying","success","failed","track","orders"],"default":"welcome"},"sheet":{"editor":"enum","options":["","seller","lead"],"default":""},"caution":{"editor":"boolean","default":false},"method":{"editor":"enum","options":["upi","credit","debit","nb"],"default":"upi"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const set = (o) => this.setState(o);
+    const screen = st.screen || this.props.start || 'welcome';
+    const sheet = st.sheet !== undefined ? st.sheet : (this.props.sheet || '');
+    const caution = st.caution !== undefined ? st.caution : !!this.props.caution;
+    const names = ['welcome','otp','consent','profile','assess','lab','gaps','matches','product','compare','review','progress','me','cart','checkout','pay','paying','success','failed','track','orders'];
+    const s = {}, go = {};
+    names.forEach((k) => { s[k] = screen === k; go[k] = () => set({ screen: k, sheet: '', step: k === 'assess' ? 0 : st.step }); });
+
+    const toastFn = (msg) => { set({ toast: msg, sheet: '' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); };
+
+    const defaults = { sex: ['Female'], diet: ['Vegetarian'], goals: ['Build strength', 'Healthy ageing'], cond: ['None'], allergy: ['None'], meds: caution ? ['Blood thinner'] : ['Multivitamin'], act: ['1–2 days'], str: ['No'], sleep: ['6–7 h'], prot: ['Dal', 'Paneer', 'Curd'], veg: ['2–3'], need: ['Protein'], range: ['8 weeks'], feel: [] };
+    const cur = (k) => st[k] || defaults[k];
+    const single = (k, opts) => opts.map((o) => ({ label: o, cls: cur(k).includes(o) ? 'chip on' : 'chip', pick: () => set({ [k]: [o] }) }));
+    const multi = (k, opts, none) => opts.map((o) => ({ label: o, cls: cur(k).includes(o) ? 'chip on' : 'chip', pick: () => {
+      const c = cur(k); let nx;
+      if (o === none) nx = [none];
+      else { nx = c.includes(o) ? c.filter((x) => x !== o) : c.filter((x) => x !== none).concat(o); if (!nx.length) nx = none ? [none] : []; }
+      const patch = { [k]: nx };
+      if (k === 'meds') patch.caution = nx.includes('Blood thinner');
+      set(patch);
+    } }));
+
+    const cons = Object.assign({ health: true, analytics: false, marketing: false, reminders: true }, st.cons || {});
+    const sw = {}, tog = {};
+    Object.keys(cons).forEach((k) => { sw[k] = cons[k] ? 'sw on' : 'sw'; tog[k] = () => set({ cons: Object.assign({}, cons, { [k]: !cons[k] }) }); });
+
+    const step = st.step || 0;
+    const stepLabels = ['Health', 'Medicines and supplements', 'Activity and sleep', 'Typical diet'];
+
+    const P = [
+      { mrp: 1899, pack: '1 kg', brand: 'Greenfold', name: 'Plant Protein Blend, Unflavoured', amount: '24 g protein', price: '₹62 / serving', fit: '92', grade: 'B', verif: 'Documents reviewed', allergen: 'soy', seller: 'Greenfold Official Store', sellerInitial: 'G', tint: '#E4EDDC', tub: '#1F5C46', reason: 'Fits your protein gap (≈20 g short). Vegetarian, no added sugar, no conflicts with your answers.' },
+      { mrp: 2499, pack: '907 g', brand: 'Northpeak', name: 'Whey Isolate Classic', amount: '27 g protein', price: '₹78 / serving', fit: '88', grade: 'A', verif: 'Quality evidence reviewed', allergen: 'milk', seller: 'HealthMart India', sellerInitial: 'H', tint: '#E3EEF8', tub: '#1E4C78', reason: 'High protein per serving, suits vegetarian diets. Contains milk; you reported no milk allergy.' },
+      { mrp: 649, pack: '300 g', brand: 'Sattvik Labs', name: 'Psyllium + Oat Fibre', amount: '7 g fibre', price: '₹21 / serving', fit: '84', grade: 'B', verif: 'Documents reviewed', allergen: 'oats (may contain gluten)', seller: 'Sattvik Labs Store', sellerInitial: 'S', tint: '#F4EAD8', tub: '#A0612A', reason: 'Closes about 7 g of your fibre gap. Start with half a serving and plenty of water.' }
+    ];
+    const picks = st.picks || [];
+    const products = P.map((p, i) => Object.assign({}, p, {
+      open: () => set({ screen: 'product', prod: i, sheet: '' }),
+      cmpCls: picks.includes(i) ? 'chip on' : 'chip',
+      cmpLabel: picks.includes(i) ? '✓ Comparing' : '+ Compare',
+      cmp: () => { const nx = picks.includes(i) ? picks.filter((x) => x !== i) : picks.concat(i).slice(-2); set({ picks: nx }); }
+    }));
+    const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    P.forEach((p) => { p.mrpText = inr(p.mrp); });
+    const curP = P[st.prod || 0];
+    const commerceScreens = ['cart','checkout','pay','paying','success','failed','track','orders'];
+    const cart = st.cart || (commerceScreens.includes(screen) ? [{ i: 0, q: 1 }, { i: 2, q: 1 }] : []);
+    const setQty = (i, d) => { const nx = cart.map((c) => c.i === i ? { i: c.i, q: c.q + d } : c).filter((c) => c.q > 0); set({ cart: nx }); };
+    const cartItems = cart.map((c) => Object.assign({}, P[c.i], { qty: c.q, lineText: inr(P[c.i].mrp * c.q), inc: () => setQty(c.i, 1), dec: () => setQty(c.i, -1) }));
+    const sub = cart.reduce((a, c) => a + P[c.i].mrp * c.q, 0);
+    const ship = sub >= 999 || sub === 0 ? 0 : 49;
+    const cartCount = cart.reduce((a, c) => a + c.q, 0);
+    const addCur = () => { const i = st.prod || 0; const ex = cart.find((c) => c.i === i); return ex ? cart.map((c) => c.i === i ? { i, q: c.q + 1 } : c) : cart.concat({ i, q: 1 }); };
+    const pmKey = st.pm || this.props.method || 'upi';
+    const PM = [['upi', 'UPI', 'Google Pay, PhonePe, Paytm or any UPI ID', 'Instant'], ['credit', 'Credit card', 'Visa, Mastercard, RuPay, Amex', 'EMI'], ['debit', 'Debit card', 'Visa, Mastercard, RuPay', 'Cards'], ['nb', 'Netbanking', '50+ banks', 'Banks']];
+    const bank = st.bank || 'HDFC';
+
+    const needs = [
+      { title: 'Protein adequacy', priority: 'High', pbg: '#13201B', pfg: '#C8E66B', text: 'About 45 g a day. Your target is 62–70 g for your weight, age and activity.', hasBar: true, pct: '68%', source: 'Self‑reported', sbg: '#F1EFE8', sfg: '#3C4A44', meta: 'Formula v1.3' },
+      { title: 'Fibre adequacy', priority: 'Medium', pbg: '#E6EFE9', pfg: '#1F5C46', text: 'About 16 g a day against a 25–30 g target.', hasBar: true, pct: '58%', source: 'Self‑reported', sbg: '#F1EFE8', sfg: '#3C4A44', meta: 'Formula v1.1' },
+      { title: 'Vitamin D status', priority: 'Medium', pbg: '#E6EFE9', pfg: '#1F5C46', text: '18 ng/mL on 02 Nov, below your lab’s reference range.', hasBar: true, pct: '30%', source: 'Measured', sbg: '#E3EEF8', sfg: '#1E4C78', meta: 'Lab report' },
+      { title: 'Vitamin B12', priority: 'Need data', pbg: '#F1EFE8', pfg: '#3C4A44', text: 'Not enough information. Add a recent B12 result or more diet detail.', hasBar: false, pct: '0%', source: 'Missing', sbg: '#FCF0DC', sfg: '#6B4108', meta: 'Vegetarian diet' }
+    ];
+
+    const tabIcons = { gaps: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', matches: 'M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z', progress: 'M4 20V10M10 20V4M16 20v-7M22 20H2', me: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6' };
+    const tabs = [['gaps', 'Today'], ['matches', 'Discover'], ['progress', 'Progress'], ['me', 'You']].map(([k, l]) => ({ label: l, icon: tabIcons[k], cls: screen === k ? 'tab on' : 'tab', dot: screen === k ? '#1F5C46' : 'transparent', go: go[k] }));
+
+    const leadOk = !!st.leadOk;
+    const leadSent = !!st.leadSent;
+
+    const demo = {
+      email: () => toastFn('Sign-in link sent to your email'),
+      help: () => toastFn('New code sent. Support: help@nutrisign.in'),
+      marker: () => toastFn('Add a marker: pick a test, value and date'),
+      notif: () => toastFn('No new notifications'),
+      address: () => toastFn('Saved addresses open here'),
+      invoice: () => toastFn('GST invoice downloaded'),
+      support: () => toastFn('Support chat opened for this order'),
+      download: () => toastFn('Your data export will arrive by email'),
+      grievance: () => toastFn('Grievance officer will reply within 72 hours'),
+      del: () => { toastFn('Account deletion requested'); setTimeout(() => this.setState({ screen: 'welcome' }), 1200); }
+    };
+    return {
+      demo,
+      s, go, caution, sw, tog, healthOff: !cons.health,
+      sexOpts: single('sex', ['Female', 'Male', 'Prefer not to say']),
+      dietOpts: single('diet', ['Vegetarian', 'Eggetarian', 'Non‑vegetarian', 'Vegan', 'Jain']),
+      goalOpts: multi('goals', ['Build strength', 'Better digestion', 'More energy', 'Healthy ageing', 'Manage weight']),
+      condOpts: multi('cond', ['None', 'Type 2 diabetes', 'High blood pressure', 'Thyroid condition', 'Kidney condition', 'Other'], 'None'),
+      allergyOpts: multi('allergy', ['None', 'Milk', 'Soy', 'Nuts', 'Gluten'], 'None'),
+      medOpts: multi('meds', ['None', 'Metformin', 'Blood thinner', 'Thyroid medicine', 'Multivitamin', 'Other'], 'None'),
+      actOpts: single('act', ['0', '1–2 days', '3–4 days', '5+ days']),
+      strOpts: single('str', ['No', '1 day', '2+ days']),
+      sleepOpts: single('sleep', ['Under 6 h', '6–7 h', '7–8 h', '8+ h']),
+      protOpts: multi('prot', ['Dal', 'Paneer', 'Curd', 'Eggs', 'Chicken or fish', 'Soy or tofu']),
+      vegOpts: single('veg', ['0–1', '2–3', '4–5', '6+']),
+      needChips: single('need', ['Protein', 'Fibre', 'Vitamin D']),
+      ranges: single('range', ['4 weeks', '8 weeks', '6 months']),
+      feel: single('feel', ['Feeling better', 'No change', 'Side effects']),
+      segs: [0, 1, 2, 3].map((i) => ({ bg: i <= step ? '#1F5C46' : '#DEDCD3' })),
+      stepNo: step + 1, stepLabel: stepLabels[step],
+      a0: step === 0, a1: step === 1, a2: step === 2, a3: step === 3,
+      nextLabel: step === 3 ? 'See my results' : 'Next',
+      stepNext: () => step < 3 ? set({ step: step + 1 }) : set({ screen: 'gaps', step: 0 }),
+      stepBack: () => step > 0 ? set({ step: step - 1 }) : set({ screen: 'profile' }),
+      labs: [
+        { name: 'Vitamin D (25‑OH)', value: '18', unit: 'ng/mL', ref: '30–100', date: '02 Nov 2026', source: 'Measured · you entered', pct: '22%', color: '#C77A12' },
+        { name: 'HbA1c', value: '5.6', unit: '%', ref: '< 5.7', date: '02 Nov 2026', source: 'Measured · you entered', pct: '62%', color: '#1F5C46' },
+        { name: 'Haemoglobin', value: '12.4', unit: 'g/dL', ref: '12–15.5', date: '02 Nov 2026', source: 'Measured · you entered', pct: '48%', color: '#1F5C46' }
+      ],
+      needs,
+      ctaLabel: caution ? 'See safe matches' : 'See matched products',
+      ctaGo: go.matches,
+      products, p0: products[0], p1: products[1],
+      matchCount: caution ? '3 safe matches for protein' : '3 matches for protein · 214 checked',
+      showCompare: s.matches && picks.length === 2,
+      cur: curP,
+      reasons: ['Addresses protein adequacy, your top priority', curP.amount + ' per serving fits the gap of about 20 g', 'Matches your ' + cur('diet')[0].toLowerCase() + ' diet and goals', 'No conflict with your medicines, allergies or conditions'],
+      cmpRows: [
+        { k: 'Protein per serving', a: '24 g', b: '27 g' },
+        { k: 'Form', a: 'Pea + brown rice', b: 'Whey isolate' },
+        { k: 'Serving size', a: '32 g · 1 scoop', b: '30 g · 1 scoop' },
+        { k: 'Allergens', a: 'Soy', b: 'Milk' },
+        { k: 'Price per serving', a: '₹62', b: '₹78' },
+        { k: 'Verification', a: 'Documents reviewed', b: 'Quality evidence reviewed' },
+        { k: 'Seller', a: 'Greenfold Official', b: 'HealthMart India' }
+      ],
+      showNav: ['gaps', 'matches', 'progress', 'orders', 'me'].includes(screen),
+      tabCls: { gaps: screen==='gaps'?'tab on':'tab', matches: screen==='matches'?'tab on':'tab', progress: screen==='progress'?'tab on':'tab', orders: screen==='orders'?'tab on':'tab', me: screen==='me'?'tab on':'tab' },
+      sh: { seller: sheet === 'seller', lead: sheet === 'lead' },
+      open: { seller: () => set({ sheet: 'seller' }), lead: () => set({ sheet: 'lead', leadSent: false, leadOk: false }) },
+      closeSheet: () => set({ sheet: '' }),
+      toSeller: () => toastFn('Opening ' + curP.seller + ' with a tracked link'),
+      leadOk, leadForm: !leadSent, leadDone: leadSent,
+      toggleLeadOk: () => set({ leadOk: !leadOk }),
+      leadBtnCls: leadOk ? 'btn' : 'btn off',
+      sendLead: () => { if (leadOk) set({ leadSent: true, leadStatus: 'Sent to brand' }); },
+      leadStatus: st.leadStatus || 'Accepted by brand',
+      reqReview: () => toastFn('Review requested. A dietitian will reply within 2 working days.'),
+      shareSummary: () => toastFn('Summary PDF ready to share'),
+      shareLink: () => toastFn('Link copied: nutrisign.in/p/' + curP.brand.toLowerCase().replace(/ /g,'-') + '-' + curP.name.toLowerCase().split(',')[0].replace(/ /g,'-')),
+      cartItems, cartCount, hasCart: cartCount > 0, cartEmpty: cartCount === 0,
+      totals: { sub: inr(sub), ship: ship ? inr(ship) : 'Free', gst: inr(sub - sub / 1.18), total: inr(sub + ship) },
+      addToCart: () => { set({ cart: addCur() }); toastFn('Added to cart · ' + (cartCount + 1) + ' item' + (cartCount ? 's' : '')); },
+      buyNow: () => set({ cart: addCur().filter((c) => c.i === (st.prod || 0)), screen: 'checkout', sheet: '' }),
+      payMethods: PM.map(([k, l, sub2, tag]) => ({ label: l, sub: sub2, tag, border: pmKey === k ? '2px solid #1F5C46' : '1px solid #E7E5DD', ring: pmKey === k ? '#1F5C46' : '#BFC9C3', dot: pmKey === k ? '#1F5C46' : 'transparent', pick: () => set({ pm: k }) })),
+      pm: { upi: pmKey === 'upi', card: pmKey === 'credit' || pmKey === 'debit', nb: pmKey === 'nb' },
+      banks: ['SBI', 'HDFC', 'ICICI', 'Axis', 'Kotak', 'More'].map((b) => ({ label: b, cls: bank === b ? 'chip on' : 'chip', pick: () => set({ bank: b }) })),
+      payName: { upi: 'UPI', credit: 'credit card', debit: 'debit card', nb: 'netbanking (' + bank + ')' }[pmKey],
+      payLabel: 'Pay ' + inr(sub + ship),
+      payNow: () => { set({ screen: 'paying' }); clearTimeout(this._p); this._p = setTimeout(() => this.setState({ screen: 'success' }), 1800); },
+      payFail: () => { set({ screen: 'paying' }); clearTimeout(this._p); this._p = setTimeout(() => this.setState({ screen: 'failed' }), 1800); },
+      tryOther: () => set({ screen: 'pay', pm: pmKey === 'upi' ? 'debit' : 'upi' }),
+      trackSteps: [['Order placed', 'Mon, 15 Dec · 10:42 am'], ['Payment confirmed', 'Mon, 15 Dec · 10:42 am'], ['Packed', 'Mon, 15 Dec · 4:10 pm'], ['Shipped', 'Tue, 16 Dec · 9:05 am · Bengaluru hub'], ['Out for delivery', 'Expected Thu, 18 Dec'], ['Delivered', '']].map(([l, w], i) => ({ label: l, when: w, mark: i <= 3 ? '✓' : '', bg: i <= 3 ? '#1F5C46' : '#fff', ring: i <= 3 ? '#1F5C46' : '#CFCCC2', line: i < 3 ? '#1F5C46' : (i === 5 ? 'transparent' : '#E7E5DD'), color: i <= 3 ? '#13201B' : '#56635D' })),
+      hasToast: !!st.toast, toast: st.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

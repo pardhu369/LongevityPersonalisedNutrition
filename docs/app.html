@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrisign · Mobile app demo</title>
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/preact.min.js"></script>
+<script src="assets/dc-runtime.js"></script>
+<script src="assets/demo.js"></script>
+</head>
+<body>
+<select class="picker" id="picker" aria-label="Jump to screen"></select>
+<main class="proto">
+  <nav class="screens" id="list" aria-label="App screens"></nav>
+  <div class="phone"><div class="glass" id="app"></div></div>
+  <aside class="hint"><strong>Clickable demo.</strong> Tap buttons inside the phone to move through the app, or pick any screen on the left to jump straight to it. Each screen has its own link you can share, such as <code>app.html#/cart</code>.</aside>
+</main>
+<script>
+Demo.topbar('app');
+Demo.prototype({ file: 'UserApp', groups: Demo.APP, stateKey: 'screen', defaultKey: 'welcome',
+  mountEl: document.getElementById('app'), listEl: document.getElementById('list'), selectEl: document.getElementById('picker') });
+</script>
+</body>
+</html>

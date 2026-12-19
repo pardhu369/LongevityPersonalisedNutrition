@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrisign · Clickable screen demo</title>
+<meta name="description" content="Clickable demo of the Nutrisign consumer app and admin web console.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/demo.js"></script>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:48px 24px 72px;display:flex;flex-direction:column;gap:40px}
+h1{margin:0;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.025em;max-width:860px}
+.lead{margin:12px 0 0;font-size:18px;line-height:1.55;color:#3C4A44;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:22px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(19,32,27,.12)}
+.card.dark{background:var(--ink);color:#F4F3EE;border-color:var(--ink)}
+.card .k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.card.dark .k{color:var(--lime)}
+.card h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.card p{margin:0;font-size:15px;line-height:1.5;color:inherit;opacity:.8}
+.card .go{margin-top:auto;padding-top:8px;font-weight:800}
+h3{margin:0 0 14px;font-size:22px}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.idx .grp{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.idx .grp b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.idx a{display:block;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.idx a:hover{background:#F1EFE8}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Nutrisign clickable screen demo</h1>
+    <p class="lead">Personalised, evidence‑led nutrition: the consumer app for iOS and Android, the admin web console, and the public product page. Every screen is clickable, so you can walk through each flow from start to finish.</p>
+  </header>
+  <section class="cards">
+    <a class="card dark" href="app.html"><span class="k">Mobile app · 25 screens</span><h2>Consumer app</h2><p>Onboarding, health assessment, nutrition gaps, matched products, cart, UPI, card and netbanking payment, and order tracking.</p><span class="go">Open app demo →</span></a>
+    <a class="card" href="admin.html"><span class="k">Admin web · 18 pages</span><h2>Admin console</h2><p>MFA sign‑in, catalogue and product upload, review queue, orders, sales funnel, per‑customer analytics and audit log.</p><span class="go">Open admin demo →</span></a>
+    <a class="card" href="product.html"><span class="k">Web · SEO</span><h2>Public product page</h2><p>The indexable product page that search engines see, deep‑linking into the app.</p><span class="go">Open page →</span></a>
+    <a class="card" href="overview.html"><span class="k">Design notes</span><h2>Design overview</h2><p>Stack, flows and the reasoning behind the screens.</p><span class="go">Open overview →</span></a>
+  </section>
+  <section><h3>Mobile app screens</h3><div class="idx" id="appIdx"></div></section>
+  <section><h3>Admin web pages</h3><div class="idx" id="adminIdx"></div></section>
+</main>
+<script>
+Demo.topbar('home');
+const fill = (el, page, groups) => { el.innerHTML = groups.map(([g, items]) => '<div class="grp"><b>' + g + '</b>' + items.map(([k, l]) => '<a href="' + page + '#/' + k + '">' + l + '</a>').join('') + '</div>').join(''); };
+fill(document.getElementById('appIdx'), 'app.html', Demo.APP);
+fill(document.getElementById('adminIdx'), 'admin.html', Demo.ADMIN);
+</script>
+</body>
+</html>

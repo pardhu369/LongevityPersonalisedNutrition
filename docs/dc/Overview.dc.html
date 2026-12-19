@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nutrisign screen designs overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EE}
+a{color:#1F5C46}a:hover{color:#123B2D}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border-radius:14px;background:#fff;border:1px solid #E2E0D8}
+.t th,.t td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid #ECEAE3;font-size:14px;line-height:1.45}
+.t thead th{background:#EEF3EF;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#3C4A44}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #13201B; background: #F4F3EE; box-sizing: border-box; padding: 56px 24px 72px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+
+<header style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1F5C46"></rect><path d="M10 22c0-7 5-11 14-11-1 8-5 12-12 12" fill="none" stroke="#C8E66B" stroke-width="2.4" stroke-linecap="round"></path><path d="M10 25c2-4 5-7 9-9" fill="none" stroke="#C8E66B" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-weight: 800; font-size: 18px; letter-spacing: -.01em">Nutrisign</span>
+<span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #E4EDDC; color: #2F4A1A">Screen designs · v0.1 · 15 Dec 2026</span>
+</div>
+<h1 style="margin: 0; font-size: 48px; line-height: 1.08; letter-spacing: -.025em; font-weight: 800; max-width: 900px">A consumer app and an admin web console for personalised, evidence‑led nutrition</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3C4A44; max-width: 860px">The consumer app (iOS and Android) takes an adult from consent to an explainable gap summary and safe, market‑eligible product matches. The admin web console gives the team detail views, product upload with descriptions and documents, review decisions and analytics. Public product pages make the catalogue findable on Google and open straight into the app. Drawn from the FRS (v1.0, 06 Dec 2026), Release 1 scope. Use the page menu at the top left to switch between the Mobile app demo and the Admin web demo; both are clickable.</p>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 520px; background: #13201B; color: #F4F3EE; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #C8E66B">Recommended stack</div>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -.015em">Flutter app, Next.js web, one Supabase backend</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; font-size: 14px; line-height: 1.5; color: #D6DDD8">
+<div><strong style="color: #fff">Consumer app: Flutter</strong><br>iOS and Android from one code base; Riverpod, go_router, Rive and Lottie for motion.</div>
+<div><strong style="color: #fff">Admin + public web: Next.js</strong><br>Admin console for desktop, and server‑rendered public product, ingredient and guide pages for SEO.</div>
+<div><strong style="color: #fff">Supabase (Postgres)</strong><br>Relational product master (FRS §15–18), Row Level Security per role, phone OTP, Storage for lab reports and documents.</div>
+<div><strong style="color: #fff">Edge Functions</strong><br>Recommendation and safety engine: need‑states, safety and market gates, reason codes, versioned rules.</div>
+<div><strong style="color: #fff">PostHog analytics</strong><br>One event plan for app and web: entry source, searches, funnels and exit screen. Runs only with analytics consent.</div>
+<div><strong style="color: #fff">Razorpay payments</strong><br>UPI, credit and debit cards, netbanking; Flutter SDK, webhooks to Supabase confirm each order; refunds from the console.</div>
+<div><strong style="color: #fff">Shipping</strong><br>Courier API (e.g. Shiprocket or Delhivery) for AWB, tracking updates and delivery status in the app.</div>
+<div><strong style="color: #fff">SEO and deep links</strong><br>Sitemap, schema.org Product, Search Console; Universal Links and App Links carry UTM into the app.</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #AEBBB4">Admin is web only: it needs wide tables, file upload and CSV/XLSX import, which suit a desktop browser. Append‑only audit logging in Postgres covers consent, reviews, rule publication and lead sharing.</p>
+</div>
+<div style="flex: 1 1 380px; background: #fff; border: 1px solid #E2E0D8; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #1F5C46">Design principles</div>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5">
+<div><strong>Need before product.</strong> Every screen leads with the gap; products appear only after safety and market gates.</div>
+<div><strong>Show the why.</strong> Each match carries reason codes, evidence grade, verification scope and data freshness.</div>
+<div><strong>Safety is visible, not scary.</strong> Cautions and referrals use calm amber, never red alarms.</div>
+<div><strong>Honest data labels.</strong> Self‑reported, measured and clinician‑confirmed values look different everywhere.</div>
+<div><strong>Motion with meaning.</strong> Rings fill, sheets rise, cards settle: motion confirms progress and never decorates.</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 26px; letter-spacing: -.015em">Consumer app: screen inventory</h2>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 6%">#</th><th scope="col" style="width: 22%">Screen</th><th scope="col" style="width: 50%">What it does</th><th scope="col" style="width: 22%">Spec</th></tr></thead>
+<tbody>
+<tr><td>U1</td><th scope="row">Welcome</th><td>Brand promise, what Nutrisign is and is not (no diagnosis), start or sign in.</td><td>§4, CON‑01</td></tr>
+<tr><td>U2</td><th scope="row">Sign in with OTP</th><td>Mobile or email OTP, 18+ age confirmation, recovery link.</td><td>CON‑01</td></tr>
+<tr><td>U3</td><th scope="row">Consent centre</th><td>Separate, versioned toggles: account, health data, analytics, marketing. Health data required to personalise.</td><td>CON‑02</td></tr>
+<tr><td>U4</td><th scope="row">About you</th><td>Age, sex for calculations, region, units, dietary pattern, goals.</td><td>CON‑03</td></tr>
+<tr><td>U5</td><th scope="row">Assessment</th><td>Four short sections: health, medication and supplements, lifestyle, typical diet. Progress ring, skip with reason.</td><td>CON‑04, 05, 06</td></tr>
+<tr><td>U6</td><th scope="row">Lab results</th><td>Manual markers with unit, date, range and source; upload a report for storage only.</td><td>CON‑07</td></tr>
+<tr><td>U7</td><th scope="row">Your nutrition gaps</th><td>Need‑states with priority, confidence, missing data and data‑source labels. Home tab.</td><td>CON‑08, REC‑01, 02</td></tr>
+<tr><td>U8</td><th scope="row">Matches</th><td>Only eligible products for India; category, filter, sort; evidence and verification badges; sponsored labelled apart.</td><td>CON‑09, REC‑03, 04, 08</td></tr>
+<tr><td>U9</td><th scope="row">Product detail</th><td>Why it matches, dose per serving, evidence grade, quality scope, cautions, market, last checked.</td><td>CON‑10, REC‑07, 09</td></tr>
+<tr><td>U10</td><th scope="row">Compare</th><td>Two products side by side: amount per serving, form, allergens, price per serving, verification, seller.</td><td>CON‑11</td></tr>
+<tr><td>U11</td><th scope="row">Seller hand‑off</th><td>Names the authorised seller and the commercial relationship before leaving the app.</td><td>CON‑12</td></tr>
+<tr><td>U12</td><th scope="row">Contact the brand</th><td>Shows the exact fields shared, explicit consent, confirmation and status.</td><td>CON‑12, BR‑06</td></tr>
+<tr><td>U13</td><th scope="row">Professional review</th><td>Caution path: recommendations narrowed or paused, reason shown, referral next step.</td><td>REC‑10, journey 2</td></tr>
+<tr><td>U14</td><th scope="row">Progress</th><td>Weight, protein, fibre and adherence over time, with a no‑causation note; reassess prompt.</td><td>CON‑13, REC‑13</td></tr>
+<tr><td>U16</td><th scope="row">Cart</th><td>Quantities, totals with GST and delivery; items re‑checked against safety rules.</td><td>New: commerce</td></tr>
+<tr><td>U17</td><th scope="row">Checkout</th><td>Delivery address, delivery date, optional GSTIN, order summary.</td><td>New: commerce</td></tr>
+<tr><td>U18–20</td><th scope="row">Payment</th><td>UPI (apps or UPI ID), credit card, debit card, netbanking with bank picker; via Razorpay.</td><td>New: commerce</td></tr>
+<tr><td>U21–22</td><th scope="row">Order placed / payment failed</th><td>Success with order number and receipt; failure with no‑charge reassurance, retry or switch method.</td><td>New: commerce</td></tr>
+<tr><td>U23–24</td><th scope="row">Track order · My orders</th><td>Status timeline with courier AWB, GST invoice, help; order history with buy again.</td><td>New: commerce</td></tr>
+<tr><td>U15</td><th scope="row">You and privacy</th><td>Consents, notifications, download data, correct, delete account, grievance contact.</td><td>CON‑14, CON‑15</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 26px; letter-spacing: -.015em">Admin web console and public web: page inventory</h2>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 6%">#</th><th scope="col" style="width: 22%">Page</th><th scope="col" style="width: 50%">What it does</th><th scope="col" style="width: 22%">Spec</th></tr></thead>
+<tbody>
+<tr><td>A1</td><th scope="row">Overview</th><td>New users, assessment completion, eligible recommendation rate, click‑through, leads; consumer funnel; items needing attention; brand performance.</td><td>§5, §11 Dashboards, BR‑07</td></tr>
+<tr><td>A2</td><th scope="row">App analytics</th><td>Sessions, where users entered, where they left, daily actives, top searches and searches with no results, top SEO pages. Filter by iOS, Android, Web.</td><td>§11, §14 Analytics</td></tr>
+<tr><td>A12</td><th scope="row">Orders</th><td>Order list with payment method and status; detail with items, Razorpay payment, pack, ship, deliver, refund.</td><td>New: commerce</td></tr>
+<tr><td>A13</td><th scope="row">Sales funnel</th><td>Product views, enquiries, add to cart, checkout, paid; payment method split; funnel by product.</td><td>New: analytics</td></tr>
+<tr><td>A14</td><th scope="row">Customer activity</th><td>Per‑user timeline of what each person clicked, viewed, enquired, added to cart and bought.</td><td>New: analytics</td></tr>
+<tr><td>A3</td><th scope="row">Products</th><td>Catalogue list with status, markets, verification and next review; search and filters; CSV/XLSX import with dry run.</td><td>§20, §21</td></tr>
+<tr><td>A4</td><th scope="row">Add / edit product</th><td>Tabs for details and consumer description (with SEO title and URL), composition per serving, images and documents upload, market and sellers, claims and evidence. Status pipeline and readiness checklist.</td><td>BR‑02, 03, 05, 09, §17</td></tr>
+<tr><td>A5</td><th scope="row">Review queue</th><td>SLA timers, document checks, decision reason; approve for a named market, request changes or reject.</td><td>BR‑04, §11, journey 3</td></tr>
+<tr><td>A6</td><th scope="row">Safety rules</th><td>Live vs proposed version, test results, second‑person approval, publish and roll back.</td><td>REC‑12, journey 5</td></tr>
+<tr><td>A7</td><th scope="row">Leads</th><td>Consented leads with consent version, expiry, status and attribution; logged export.</td><td>BR‑06, journey 4</td></tr>
+<tr><td>W1</td><th scope="row">Public product page</th><td>Server‑rendered, indexable page per product with evidence, cautions, seller and an "Open in the app" deep link.</td><td>CON‑09, 10, 12</td></tr>
+<tr><td>A0</td><th scope="row">Sign in with MFA</th><td>Email and password, then authenticator code; staff and brand users.</td><td>§7, §13 Security</td></tr>
+<tr><td>A8</td><th scope="row">Brands</th><td>Legal entity, markets, products, onboarding status and commercial plan per brand.</td><td>BR‑01, BR‑08</td></tr>
+<tr><td>A9</td><th scope="row">Users and roles</th><td>Role cards, people with MFA status, last active and health‑data access; invite user.</td><td>§7, §13</td></tr>
+<tr><td>A10</td><th scope="row">Incidents</th><td>Complaints and adverse events: triage, escalate, suspend product, close with record.</td><td>§11, BR‑10</td></tr>
+<tr><td>A11</td><th scope="row">Audit log</th><td>Hash‑chained log of consent, reviews, rule changes, lead sharing, sensitive access and sign‑ins.</td><td>REC‑11, §13 Auditability</td></tr>
+<tr><td>B1</td><th scope="row">Brand dashboard</th><td>Brand user's restricted view: own impressions, clicks, leads, attributed sales and product status.</td><td>BR‑02, BR‑07</td></tr>
+<tr><td>B2</td><th scope="row">Brand leads</th><td>Only leads consumers shared with that brand; masked until accepted; no bulk export.</td><td>BR‑06</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 26px; letter-spacing: -.015em">Analytics event plan (app and web)</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3C4A44; max-width: 860px">Every event carries platform, app version, user id, session id and screen, so the console can show both totals (A13) and one person's journey (A14). Events run only after the user turns on analytics consent, and never include health answers, medicines or lab values.</p>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 24%">Event</th><th scope="col" style="width: 38%">When it fires</th><th scope="col" style="width: 38%">Key properties</th></tr></thead>
+<tbody>
+<tr><th scope="row">app_open</th><td>App launched or brought to front</td><td>entry_source (organic, direct, shared link, ad, notification), utm_*, deep_link_path</td></tr>
+<tr><th scope="row">screen_view</th><td>Each screen or web page shown</td><td>screen_name, previous_screen</td></tr>
+<tr><th scope="row">onboarding_step</th><td>Sign in, consent and profile steps</td><td>step, completed, time_on_step</td></tr>
+<tr><th scope="row">assessment_step</th><td>Each assessment section finished or abandoned</td><td>section, status, answers_count (no answers)</td></tr>
+<tr><th scope="row">search</th><td>User submits a search</td><td>query, results_count, need_filter</td></tr>
+<tr><th scope="row">search_no_results</th><td>Search returns nothing</td><td>query</td></tr>
+<tr><th scope="row">product_view</th><td>Product detail opened in app or web</td><td>product_id, source (matches, search, link), fit_rank</td></tr>
+<tr><th scope="row">compare_started</th><td>Two products compared</td><td>product_ids</td></tr>
+<tr><th scope="row">add_to_cart / remove_from_cart</th><td>Cart changed, or Buy now tapped</td><td>product_id, qty, price, source</td></tr>
+<tr><th scope="row">begin_checkout</th><td>Checkout opened</td><td>cart_value, item_count</td></tr>
+<tr><th scope="row">payment_attempt</th><td>Pay tapped</td><td>method (upi, credit, debit, netbanking), amount</td></tr>
+<tr><th scope="row">purchase / payment_failed</th><td>Razorpay webhook confirms or fails</td><td>order_id, value, method, failure_reason</td></tr>
+<tr><th scope="row">order_tracked</th><td>Order status screen opened</td><td>order_id, status</td></tr>
+<tr><th scope="row">seller_click</th><td>User continues to a seller</td><td>product_id, seller_id, tracked_link_id</td></tr>
+<tr><th scope="row">lead_submitted</th><td>User shares details with a brand</td><td>product_id, brand_id, consent_version</td></tr>
+<tr><th scope="row">app_exit</th><td>App backgrounded or web tab closed</td><td>last_screen, session_duration</td></tr>
+<tr><th scope="row">reassessment_started</th><td>User refreshes their answers</td><td>days_since_last</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 26px; letter-spacing: -.015em">Core journeys (FRS §12) through the screens</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px">
+<div style="background: #fff; border: 1px solid #E2E0D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 15px">1 · First match</strong><span style="font-size: 14px; line-height: 1.5; color: #3C4A44">U1 → U2 → U3 → U4 → U5 → U7 → U8 → U9 → U10 → U11</span></div>
+<div style="background: #fff; border: 1px solid #E2E0D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 15px">2 · Caution triggers referral</strong><span style="font-size: 14px; line-height: 1.5; color: #3C4A44">U5 (medication) → U7 caution banner → U13</span></div>
+<div style="background: #fff; border: 1px solid #E2E0D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 15px">3 · Brand product approved for India</strong><span style="font-size: 14px; line-height: 1.5; color: #3C4A44">A4 brand draft → A5 request changes → resubmit → A5 approve for India → visible in U8 and W1 with India seller</span></div>
+<div style="background: #fff; border: 1px solid #E2E0D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 15px">4 · Consented brand contact</strong><span style="font-size: 14px; line-height: 1.5; color: #3C4A44">U9 → U12 (exact fields, consent) → A7 status and attribution</span></div>
+<div style="background: #fff; border: 1px solid #E2E0D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 15px">6 · Buy in the app (new)</strong><span style="font-size: 14px; line-height: 1.5; color: #3C4A44">U9 Buy now or Add to cart → U16 → U17 → U18 pay → U21 → U23 track · A12 fulfils · A13 and A14 report</span></div>
+<div style="background: #fff; border: 1px solid #E2E0D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 15px">5 · Safety rule change</strong><span style="font-size: 14px; line-height: 1.5; color: #3C4A44">A6 (tests pass, second approver) → publish v2.4 → A11 shows the change; prior decisions stay linked to v2.3</span></div>
+</div>
+</section>
+
+<section style="background: #FFF6E8; border: 1px solid #F1DDB8; border-radius: 18px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px">Assumptions to confirm</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: #4A3A1E">
+<li>Branding: no logo or colours in the spec, so this uses a placeholder mark, deep green #1F5C46 with a citrus accent #C8E66B, and Plus Jakarta Sans.</li>
+<li>Products, prices, brands and lab values shown are sample data for layout only.</li>
+<li>Brand users would submit products through a restricted view of the same admin web console (BR‑01 to BR‑10).</li>
+<li>Admin is desktop web only; there is no admin mobile app.</li>
+<li>In‑app selling changes the spec: the FRS left payments and fulfilment out of Release 1. Nutrisign becomes seller of record, so GST invoicing, FSSAI licences, returns and refunds policy, and delivery partners need to be settled before launch. Card data stays with Razorpay.</li>
+<li>English first; layouts leave room for Hindi and other Indian languages.</li>
+</ul>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
