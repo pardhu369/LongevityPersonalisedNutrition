@@ -18,18 +18,31 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Plus Jakarta
 .screens a.on{background:var(--ink);color:#fff}
 .picker{display:none;margin:12px 16px 0;width:calc(100% - 32px);font:inherit;font-size:15px;font-weight:600;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .phone{flex:none;width:414px;height:868px;padding:12px;border-radius:56px;background:#0B1210;box-shadow:0 30px 80px rgba(19,32,27,.25),inset 0 0 0 2px #2A3A33}
+.phone .glass>div{border-radius:44px !important}
 .phone .glass{width:390px;height:844px;border-radius:44px;overflow:hidden;clip-path:inset(0 round 44px);position:relative;background:#F6F5F0;transform:translateZ(0)}
 .hint{max-width:280px;font-size:14px;line-height:1.55;color:var(--muted)}
 .hint strong{color:var(--ink)}
 .admin-wrap .screens{position:fixed;right:16px;bottom:16px;top:auto;width:230px;max-height:52vh;z-index:40;box-shadow:0 12px 40px rgba(0,0,0,.15)}
 .admin-wrap .screens[hidden]{display:none}
 .jump{position:fixed;right:16px;bottom:16px;z-index:41;font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;border:0;background:var(--ink);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+/* Phone demo mode: no top bar or side menus, the design fills the screen, a small button opens the menu. */
+.m-fab,.m-sheet{display:none}
 @media (max-width:900px){
-  .screens,.hint{display:none}
-  .picker{display:block}
-  .proto{padding:12px 0}
-  .phone{padding:0;border-radius:0;background:none;box-shadow:none;width:100%;height:auto;display:flex;justify-content:center}
-  .phone .glass{border-radius:24px}
-  .jump{display:none}
+  .demo-bar,.screens,.hint,.picker,.jump{display:none !important}
+  .proto{position:fixed;inset:0;padding:0;display:block;background:#0B1210;overflow:hidden}
+  .phone{position:absolute;left:50%;top:50%;width:390px;height:844px;padding:0;border-radius:0;background:none;box-shadow:none;zoom:1;transform:translate(-50%,-50%) scale(var(--fit,1))}
+  .phone .glass,.phone .glass>div{border-radius:0 !important;clip-path:none}
+  .admin-wrap #app aside{display:none !important}
+  .admin-wrap #app main{padding:18px 14px 90px !important}
+  .m-fab{display:flex;align-items:center;justify-content:center;position:fixed;left:12px;bottom:84px;z-index:90;width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,32,27,.55);color:#fff;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .m-fab:active{background:rgba(19,32,27,.85)}
+  .m-sheet[open]{display:flex}
+  .m-sheet{position:fixed;inset:0;z-index:95;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.45)}
+  .m-sheet .in{background:#fff;border-radius:22px 22px 0 0;padding:16px 16px 24px;max-height:80vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+  .m-sheet .links{display:flex;flex-wrap:wrap;gap:8px}
+  .m-sheet .links a{padding:10px 14px;border-radius:99px;background:#F1EFE8;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+  .m-sheet .links a.on{background:var(--ink);color:#fff}
+  .m-sheet select{font:inherit;font-size:16px;font-weight:600;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .m-sheet .close{align-self:flex-end;font:inherit;font-weight:700;border:0;background:none;padding:6px 4px;color:var(--muted)}
 }
 @media (max-height:920px) and (min-width:901px){ .phone{zoom:.86} }

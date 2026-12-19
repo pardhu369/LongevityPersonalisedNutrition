@@ -51,6 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div style="font-size: 11px; font-weight: 800; color: #56635D; letter-spacing: .08em; text-transform: uppercase; padding: 14px 12px 4px">Catalogue</div>
 <button class="{{ nc.products }}" onClick="{{ go.products }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"></path></svg>Products</button>
 <button class="{{ nc.editor }}" onClick="{{ go.editor }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add product</button>
+<button class="{{ nc.fields }}" onClick="{{ go.fields }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14"></path></svg>Product fields</button>
 <button class="{{ nc.review }}" onClick="{{ go.review }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"></path></svg>Review queue<span style="margin-left: auto; font-size: 11px; font-weight: 800; background: #C8E66B; color: #13201B; border-radius: 99px; padding: 2px 8px">12</span></button>
 <button class="{{ nc.brands }}" onClick="{{ go.brands }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"></path></svg>Brands</button>
 <div style="font-size: 11px; font-weight: 800; color: #56635D; letter-spacing: .08em; text-transform: uppercase; padding: 14px 12px 4px">Governance</div>
@@ -654,6 +655,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 </sc-if>
 
+<!-- PRODUCT UPLOAD FIELDS -->
+<sc-if value="{{ v.fields }}" hint-placeholder-val="{{ false }}">
+<div class="v" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div><div style="font-size: 13px; color: #56635D; font-weight: 600">For client confirmation · from FRS section 17</div><h1 style="margin: 4px 0 0; font-size: 30px; letter-spacing: -.02em; font-weight: 800">Product upload fields</h1></div><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="b" onClick="{{ go.editor }}">See the upload form</button><a class="b g" href="assets/Nutrisign_Product_Upload_Fields.xlsx" download="Nutrisign_Product_Upload_Fields.xlsx" onClick="{{ fieldsDownloaded }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download Excel</a></div></div>
+<div class="box" style="padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 14px; color: #3C4A44"><span><strong style="font-size: 22px; color: #13201B">{{ fieldStats.total }}</strong> fields</span><span><strong style="font-size: 22px; color: #1F5C46">{{ fieldStats.req }}</strong> required</span><span><strong style="font-size: 22px; color: #13201B">{{ fieldStats.sections }}</strong> sections</span><span style="flex: 1 1 280px; line-height: 1.5">The Excel file has a Keep, Remove or Change column for each field, a sheet for new fields, and a sign-off sheet.</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ fieldChips }}" as="r" hint-placeholder-count="6"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div>
+<div class="box" style="overflow-x: auto">
+<table class="t" style="min-width: 1100px">
+<thead><tr><th scope="col" style="width: 4%">#</th><th scope="col" style="width: 13%">Section</th><th scope="col" style="width: 17%">Field</th><th scope="col" style="width: 14%">Database key</th><th scope="col" style="width: 13%">Type / format</th><th scope="col" style="width: 9%">Required</th><th scope="col" style="width: 14%">Example</th><th scope="col" style="width: 16%">Notes</th></tr></thead>
+<tbody>
+<sc-for list="{{ fieldRows }}" as="f" hint-placeholder-count="8">
+<tr><td style="color: #56635D">{{ f.n }}</td><td style="color: #3C4A44">{{ f.section }}</td><th scope="row">{{ f.label }}</th><td style="font-family: monospace; font-size: 12px; color: #3C4A44">{{ f.key }}</td><td>{{ f.type }}</td><td><span class="pill" style="background: {{ f.bg }}; color: {{ f.fg }}">{{ f.req }}</span></td><td style="color: #3C4A44">{{ f.example }}</td><td style="font-size: 13px; color: #56635D">{{ f.notes }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
 <!-- BRAND PORTAL: DASHBOARD -->
 <sc-if value="{{ v.brandHome }}" hint-placeholder-val="{{ false }}">
 <div class="v" style="display: flex; flex-direction: column; gap: 20px">
@@ -710,7 +730,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const set = (o) => this.setState(o);
     const view = st.view || this.props.start || 'overview';
-    const views = ['overview', 'analytics', 'products', 'editor', 'review', 'rules', 'leads', 'signin', 'users', 'brands', 'incidents', 'audit', 'brandHome', 'brandLeads', 'orders', 'commerce', 'customers'];
+    const views = ['overview', 'analytics', 'products', 'editor', 'review', 'rules', 'leads', 'signin', 'users', 'brands', 'incidents', 'audit', 'brandHome', 'brandLeads', 'orders', 'commerce', 'customers', 'fields'];
     const v = {}, go = {}, nc = {};
     const role = st.role || this.props.role || (['brandHome', 'brandLeads'].includes(view) ? 'brand' : 'admin');
     views.forEach((k) => { v[k] = view === k; go[k] = () => set({ view: k, role: ['brandHome', 'brandLeads'].includes(k) ? 'brand' : (k === 'editor' ? role : (k === 'signin' ? role : 'admin')), mfa: false }); nc[k] = view === k ? 'nav on' : 'nav'; });
@@ -771,6 +791,13 @@ class Component extends DCLogic {
     const dauBase = [612, 640, 655, 702, 690, 588, 560, 720, 748, 760, 802, 790, 670, 640, 830, 868, 890, 912, 905, 780, 742, 940, 966, 1004, 1022, 1010, 880, 850, 1060, 1094];
     const maxD = 1094;
 
+    const FIELDS = window.NS_FIELDS || [];
+    const fSecs = FIELDS.reduce((a, f) => a.includes(f.section) ? a : a.concat(f.section), []);
+    const fSec = st.fieldSec || 'All';
+    const REQ = { Yes: ['#E6EFE9', '#1F5C46'], No: ['#F1EFE8', '#3C4A44'], 'If applicable': ['#FFF1DC', '#7A4A0B'] };
+    const fieldRows = FIELDS.filter((f) => fSec === 'All' || f.section === fSec).map((f) => Object.assign({}, f, { bg: (REQ[f.req] || REQ.No)[0], fg: (REQ[f.req] || REQ.No)[1] }));
+    const fieldChips = ['All'].concat(fSecs).map((x) => ({ label: x === 'All' ? 'All sections' : x, cls: fSec === x ? 'b p' : 'b', pick: () => set({ fieldSec: x }) }));
+    const fieldStats = { total: FIELDS.length, req: FIELDS.filter((f) => f.req === 'Yes').length, sections: fSecs.length };
     const demo = {
       csv: () => toast('CSV export started'),
       export: () => toast('Export started and recorded in the audit log'),
@@ -783,6 +810,8 @@ class Component extends DCLogic {
     };
     return {
       demo,
+      fieldRows, fieldChips, fieldStats,
+      fieldsDownloaded: () => toast('Excel downloaded. Share it with the client for sign-off'),
       v, go, nc,
       ranges: chips('range', ['7 days', '30 days', '90 days'], '30 days'),
       k: { users: fmt(4280 * mult), completion: range === '7 days' ? '63%' : '61%', eligible: '87%', ctr: '7.4%', leads: fmt(363 * mult) },
